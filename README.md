@@ -128,4 +128,6 @@ Everything below is clearly marked on the site as a placeholder or "to be confir
 - [ ] **Domain** — set `VITE_SITE_URL` for canonical URLs, Open Graph, sitemap and robots.txt
 - [ ] **Email notifications** (optional) — plug an email provider into `server/services/notificationService.js` to receive an email for every enquiry
 
+See **KNOWN-ISSUES.md** for a plain-language run guide and the list of known limitations.
+
 The logo in `client/public/brand/` is the supplied Cafe Milano logo with its white background made transparent; proportions and colours are unchanged. The original file is kept as `cafe-milano-logo-original.png`.
