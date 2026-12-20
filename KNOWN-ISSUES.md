@@ -2,7 +2,7 @@
 
 ## Run it on your computer
 
-You need **Node.js 20+** and **MongoDB** (either install MongoDB Community, run `docker compose up -d` if you have Docker, or use a free MongoDB Atlas database).
+You need **Node.js 20+** and **MongoDB** (either MongoDB Community installed on your computer, or a free MongoDB Atlas database).
 
 ```bash
 # 1. In the project folder, install everything

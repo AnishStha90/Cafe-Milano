@@ -68,14 +68,13 @@ cafe-milano/
 │   ├── validators/
 │   ├── app.js
 │   └── server.js
-├── docker-compose.yml     # optional local MongoDB
 ├── .gitignore
 └── README.md
 ```
 
 ## Getting started
 
-Requirements: Node.js 18.18+ (20+ recommended) and MongoDB (local, Docker, or MongoDB Atlas).
+Requirements: Node.js 18.18+ (20+ recommended) and MongoDB (MongoDB Community installed locally, or a free MongoDB Atlas cluster).
 
 ```bash
 # 1. Install dependencies
@@ -85,7 +84,7 @@ npm run install:all
 cp server/.env.example server/.env   # set MONGODB_URI, JWT_SECRET, ADMIN_EMAIL, ADMIN_PASSWORD
 cp client/.env.example client/.env   # set VITE_SITE_URL
 
-# 3. Start MongoDB (if you don't have one): docker compose up -d
+# 3. Make sure MongoDB is running (local MongoDB Community, or use an Atlas connection string in MONGODB_URI)
 
 # 4. Seed sample content and create the first admin
 npm run seed
