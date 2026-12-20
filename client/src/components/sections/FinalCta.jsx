@@ -1,0 +1,44 @@
+import { useRef } from 'react';
+import useReveal from '../../animations/useReveal.js';
+import SplitWords from '../../animations/SplitWords.jsx';
+import Button from '../ui/Button.jsx';
+import Img from '../ui/Img.jsx';
+import FloatingBeans from '../ui/FloatingBeans.jsx';
+import { images } from '../../data/images.js';
+import { home } from '../../data/content.js';
+
+export default function FinalCta({ content = home.finalCta, image = images.heroBeans }) {
+  const ref = useRef(null);
+  useReveal(ref);
+
+  return (
+    <section ref={ref} aria-labelledby="final-cta-title" className="grain relative isolate overflow-hidden bg-espresso py-28 text-cream md:py-40">
+      <div className="absolute inset-0 -z-10 overflow-hidden" aria-hidden="true">
+        <div data-parallax="0.1" className="absolute inset-x-0 -top-[15%] h-[130%] w-full opacity-35">
+          <Img {...image} alt="" sizes="100vw" className="h-full w-full object-cover" />
+        </div>
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgb(38_24_17/0.55)_0%,rgb(38_24_17/0.95)_75%)]" />
+      </div>
+      <FloatingBeans tone="text-sand/20" />
+      <div className="container-editorial relative text-center">
+        <p data-reveal="up" className="eyebrow mb-8 flex items-center justify-center gap-3 text-sand">
+          <span aria-hidden="true" className="h-px w-8 bg-milano-red" />
+          {content.description}
+          <span aria-hidden="true" className="h-px w-8 bg-milano-red" />
+        </p>
+        <SplitWords
+          id="final-cta-title"
+          parts={content.title}
+          data-reveal="words"
+          lineBreakAfterFirst
+          className="display-lg mx-auto max-w-5xl text-cream"
+          accentClassName="italic-accent text-sand"
+        />
+        <div data-reveal="up" className="mt-12 flex flex-col justify-center gap-3 sm:flex-row">
+          <Button to={content.primary.to}>{content.primary.label}</Button>
+          <Button to={content.secondary.to} variant="outline-light">{content.secondary.label}</Button>
+        </div>
+      </div>
+    </section>
+  );
+}

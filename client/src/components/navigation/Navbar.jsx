@@ -1,0 +1,88 @@
+import { useEffect, useState } from 'react';
+import { NavLink, useLocation } from 'react-router-dom';
+import { Menu } from 'lucide-react';
+import { AnimatePresence } from 'motion/react';
+import Logo from '../ui/Logo.jsx';
+import Button from '../ui/Button.jsx';
+import MobileMenu from './MobileMenu.jsx';
+import useScrolled from '../../hooks/useScrolled.js';
+import { businessCta, navigation } from '../../config/site.js';
+import cn from '../../utils/cn.js';
+
+// Routes whose hero is a dark full-bleed image: the navbar starts transparent with light text.
+const DARK_HERO_ROUTES = ['/', '/about', '/our-coffee', '/experience-center'];
+
+export default function Navbar() {
+  const { pathname } = useLocation();
+  const { scrolled, hidden } = useScrolled(60);
+  const [open, setOpen] = useState(false);
+  const overHero = DARK_HERO_ROUTES.includes(pathname) && !scrolled;
+
+  useEffect(() => setOpen(false), [pathname]);
+
+  return (
+    <>
+      <header
+        className={cn(
+          'fixed inset-x-0 top-0 z-50 transition-[transform,background-color,box-shadow,color] duration-500 ease-[var(--ease-editorial)]',
+          overHero ? 'bg-transparent text-cream' : 'bg-cream/95 text-espresso shadow-[0_1px_0_rgb(38_24_17/0.08)] backdrop-blur-md',
+          hidden && !open ? '-translate-y-full' : 'translate-y-0'
+        )}
+      >
+        {overHero && <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-espresso/70 to-transparent" />}
+        <nav aria-label="Main" className="container-editorial flex h-20 items-center justify-between gap-6 lg:h-24">
+          <Logo priority className={cn('shrink-0 transition-[width] duration-500', scrolled ? 'w-[132px] lg:w-[150px]' : 'w-[148px] lg:w-[178px]')} />
+
+          <ul className="hidden items-center gap-1 xl:flex">
+            {navigation.map((item) => (
+              <li key={item.to}>
+                <NavLink
+                  to={item.to}
+                  end={item.to === '/'}
+                  className={({ isActive }) =>
+                    cn(
+                      'group relative inline-flex min-h-11 items-center px-3.5 font-ui text-[0.74rem] font-semibold uppercase tracking-[0.16em] transition-colors duration-300',
+                      isActive ? (overHero ? 'text-white' : 'text-espresso') : overHero ? 'text-cream/80 hover:text-white' : 'text-espresso/70 hover:text-espresso'
+                    )
+                  }
+                >
+                  {({ isActive }) => (
+                    <>
+                      {item.label}
+                      <span
+                        aria-hidden="true"
+                        className={cn(
+                          'absolute inset-x-3.5 bottom-2 h-px origin-left bg-milano-red transition-transform duration-500 ease-[var(--ease-editorial)]',
+                          isActive ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
+                        )}
+                      />
+                    </>
+                  )}
+                </NavLink>
+              </li>
+            ))}
+          </ul>
+
+          <div className="flex items-center gap-3">
+            <span className="hidden md:block">
+              <Button to={businessCta.to} variant="primary" className="min-h-11 px-5 py-3 text-[0.7rem]">
+                {businessCta.label}
+              </Button>
+            </span>
+            <button
+              type="button"
+              onClick={() => setOpen(true)}
+              aria-label="Open menu"
+              aria-expanded={open}
+              aria-controls="mobile-menu"
+              className="grid h-11 w-11 place-items-center xl:hidden"
+            >
+              <Menu aria-hidden="true" className="h-6 w-6" />
+            </button>
+          </div>
+        </nav>
+      </header>
+      <AnimatePresence>{open && <MobileMenu onClose={() => setOpen(false)} />}</AnimatePresence>
+    </>
+  );
+}
