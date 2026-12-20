@@ -34,10 +34,10 @@ export default function WhyChoose() {
               <li key={item.title} className="group relative border-t border-espresso/12 py-10 sm:px-8 sm:odd:pl-0 sm:even:border-l sm:even:pr-0 lg:py-14">
                 <span aria-hidden="true" className="absolute left-0 top-0 h-px w-0 bg-milano-red transition-[width] duration-700 ease-[var(--ease-editorial)] group-hover:w-full sm:group-even:left-8" />
                 <div className="flex items-start justify-between">
-                  <span className="grid h-14 w-14 place-items-center rounded-full border border-coffee-brown/25 text-coffee-brown transition-colors duration-500 group-hover:border-coffee-brown group-hover:bg-coffee-brown group-hover:text-cream">
+                  <span className="grid h-14 w-14 place-items-center rounded-full border border-coffee-brown/25 text-coffee-brown transition-colors duration-500 group-hover:border-milano-red group-hover:bg-milano-red group-hover:text-white">
                     <Icon aria-hidden="true" className="h-6 w-6" strokeWidth={1.4} />
                   </span>
-                  <span aria-hidden="true" className="font-display text-sm italic text-muted">0{i + 1}</span>
+                  <span aria-hidden="true" className="font-display text-5xl italic leading-none text-sand transition-colors duration-500 group-hover:text-milano-red">0{i + 1}</span>
                 </div>
                 <h3 className="mt-8 font-display text-[1.45rem] leading-tight text-espresso">{item.title}</h3>
                 <p className="mt-4 text-[0.95rem] leading-relaxed text-muted-strong">{item.text}</p>

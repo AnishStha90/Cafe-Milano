@@ -31,8 +31,8 @@ export default function FinalCta({ content = home.finalCta, image = images.heroB
           parts={content.title}
           data-reveal="words"
           lineBreakAfterFirst
-          className="display-lg mx-auto max-w-5xl text-cream"
-          accentClassName="italic-accent text-sand"
+          className="mx-auto max-w-6xl font-display font-medium leading-[0.95] tracking-[-0.03em] text-cream text-[clamp(2.6rem,1rem+5.5vw,7.5rem)]"
+          accentClassName="italic-accent text-milano-red"
         />
         <div data-reveal="up" className="mt-12 flex flex-col justify-center gap-3 sm:flex-row">
           <Button to={content.primary.to}>{content.primary.label}</Button>

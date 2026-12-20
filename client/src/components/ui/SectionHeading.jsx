@@ -24,7 +24,7 @@ export default function SectionHeading({ id, eyebrow, title, as = 'h2', size = '
         parts={title}
         data-reveal="words"
         className={cn(size, dark ? 'text-cream' : 'text-espresso', titleClassName)}
-        accentClassName={cn('italic-accent', dark ? 'text-sand' : 'text-coffee-brown')}
+        accentClassName={cn('italic-accent', dark ? 'text-sand' : 'text-milano-red')}
       />
       {children}
     </div>

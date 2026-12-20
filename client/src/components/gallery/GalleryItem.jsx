@@ -8,7 +8,7 @@ const ASPECTS = { portrait: 'aspect-[4/5]', landscape: 'aspect-[4/3]', square: '
 export default function GalleryItem({ item, onOpen, className, sizes = '(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw' }) {
   const Tag = onOpen ? 'button' : 'div';
   return (
-    <figure className={cn('group relative mb-5 break-inside-avoid md:mb-6', className)}>
+    <figure data-cursor={onOpen ? 'Open' : 'Look'} className={cn('group relative mb-5 break-inside-avoid md:mb-6', className)}>
       <Tag
         {...(onOpen ? { type: 'button', onClick: onOpen, 'aria-label': `Open image: ${item.title}` } : {})}
         className="media-frame block w-full text-left"
