@@ -30,9 +30,7 @@ export default function Footer() {
     <footer className="grain relative overflow-hidden bg-espresso text-cream">
       <div className="container-editorial grid gap-14 pb-12 pt-20 md:pt-24 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-4">
-          <div className="inline-block bg-cream px-5 py-4">
-            <Logo className="w-[190px]" />
-          </div>
+          <Logo className="w-[210px]" />
           <p className="mt-8 max-w-sm text-[0.95rem] leading-relaxed text-cream/70">
             Cafe Milano brings carefully selected coffee and exceptional coffee experiences closer to Nepal.
           </p>
