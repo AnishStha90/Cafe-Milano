@@ -83,6 +83,7 @@ npm run install:all
 # 2. Configure environment
 cp server/.env.example server/.env   # set MONGODB_URI, JWT_SECRET, ADMIN_EMAIL, ADMIN_PASSWORD
 cp client/.env.example client/.env   # set VITE_SITE_URL
+# Windows (Command Prompt or PowerShell): use `copy server\.env.example server\.env` (same for client)
 
 # 3. Make sure MongoDB is running (local MongoDB Community, or use an Atlas connection string in MONGODB_URI)
 
@@ -102,7 +103,7 @@ Sign in at <http://localhost:5173/admin> with `ADMIN_EMAIL` / `ADMIN_PASSWORD`.
 | --- | --- |
 | `npm run dev:server` / `npm run dev:client` | Development servers |
 | `npm run build` | Production build of the website (`client/dist`, incl. sitemap.xml and robots.txt) |
-| `npm start` | Start the API in production mode |
+| `npm start` | Start the API (production mode when `NODE_ENV=production` is set in `server/.env` or the host environment) |
 | `npm run seed` | Seed placeholder products/gallery (only into empty collections) and the admin account. `npm --prefix server run seed -- --fresh` replaces them. |
 | `npm --prefix server run create-admin` | Create or reset the admin account from env vars |
 | `npm test` / `npm run lint` | Server unit tests / client lint |
