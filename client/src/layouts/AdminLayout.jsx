@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { NavLink, Outlet, Link } from 'react-router-dom';
-import { Bell, Building2, Image, Inbox, LayoutDashboard, LogOut, Mail, Menu, Package, UserCog, X, ExternalLink } from 'lucide-react';
+import { Bell, Building2, FileText, HelpCircle, Image, Inbox, LayoutDashboard, LogOut, Mail, Menu, Package, UserCog, X, ExternalLink } from 'lucide-react';
 import Logo from '../components/ui/Logo.jsx';
 import Seo from '../components/ui/Seo.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
@@ -15,10 +15,12 @@ const NAV = [
   { to: '/admin/newsletter-subscribers', label: 'Newsletter', icon: Mail },
   { to: '/admin/launch-notifications', label: 'Launch list', icon: Bell },
   { group: 'Content' },
+  { to: '/admin/content', label: 'Website content', icon: FileText },
   { to: '/admin/products', label: 'Products', icon: Package },
   { to: '/admin/gallery', label: 'Gallery', icon: Image },
   { group: 'Settings' },
   { to: '/admin/account', label: 'Account & team', icon: UserCog },
+  { to: '/admin/help', label: 'Help center', icon: HelpCircle },
 ];
 
 export default function AdminLayout() {

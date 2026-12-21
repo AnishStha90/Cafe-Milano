@@ -5,7 +5,7 @@ import useReveal from '../../../animations/useReveal.js';
 import useApiResource from '../../../hooks/useApiResource.js';
 import { getProducts } from '../../../services/contentService.js';
 import { fallbackProducts } from '../../../data/fallbackContent.js';
-import { home } from '../../../data/content.js';
+import { useContent } from '../../../content/ContentContext.jsx';
 import SectionHeading from '../../ui/SectionHeading.jsx';
 import Button from '../../ui/Button.jsx';
 import Tilt from '../../ui/Tilt.jsx';
@@ -22,13 +22,13 @@ export default function CoffeeCollection() {
   useGsap(ref, () => {
     gsap.fromTo('[data-coll-word]', { xPercent: 10 }, { xPercent: -25, ease: 'none', scrollTrigger: { trigger: ref.current, start: 'top bottom', end: 'bottom top', scrub: true } });
   });
-  const { coffee } = home;
+  const { coffee } = useContent().home;
   const featured = products.slice(0, 3);
 
   return (
     <section ref={ref} aria-labelledby="collection-title" className="grain relative overflow-hidden bg-espresso pb-20 pt-24 text-cream md:pb-28 md:pt-32 lg:pt-40">
       <p data-coll-word aria-hidden="true" className="pointer-events-none absolute left-0 top-10 select-none whitespace-nowrap font-display text-[24vw] font-medium leading-none tracking-[-0.04em] text-transparent [-webkit-text-stroke:1px_rgb(216_197_169/0.14)] lg:top-4">
-        Collection · Collection
+        {coffee.backgroundWord}
       </p>
       <div aria-hidden="true" className="absolute -right-40 top-1/3 h-[38rem] w-[38rem] rounded-full bg-milano-red/10 blur-3xl" />
 

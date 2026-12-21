@@ -3,7 +3,7 @@ import useReveal from '../../../animations/useReveal.js';
 import useApiResource from '../../../hooks/useApiResource.js';
 import { getGallery } from '../../../services/contentService.js';
 import { fallbackGallery } from '../../../data/fallbackContent.js';
-import { home } from '../../../data/content.js';
+import { useContent } from '../../../content/ContentContext.jsx';
 import SectionHeading from '../../ui/SectionHeading.jsx';
 import Button from '../../ui/Button.jsx';
 import GalleryItem from '../../gallery/GalleryItem.jsx';
@@ -13,7 +13,7 @@ export default function GalleryPreview() {
   const ref = useRef(null);
   const { data, loading } = useApiResource((config) => getGallery(undefined, config), fallbackGallery);
   useReveal(ref, [loading]);
-  const { gallery } = home;
+  const { gallery } = useContent().home;
   const items = data.slice(0, 7);
 
   return (

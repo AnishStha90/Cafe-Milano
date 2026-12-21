@@ -28,3 +28,12 @@ export const loginLimiter = rateLimit({
   skipSuccessfulRequests: true,
   message: json('Too many sign-in attempts. Please try again in 15 minutes.'),
 });
+
+// New captcha images for the sign-in page.
+export const captchaLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 60,
+  standardHeaders: 'draft-7',
+  legacyHeaders: false,
+  message: json('Too many requests. Please try again in a few minutes.'),
+});

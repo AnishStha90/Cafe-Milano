@@ -3,15 +3,15 @@ import { Bean, Flame, Leaf, Mountain } from 'lucide-react';
 import useReveal from '../../../animations/useReveal.js';
 import SectionHeading from '../../ui/SectionHeading.jsx';
 import Img from '../../ui/Img.jsx';
-import { images } from '../../../data/images.js';
-import { home } from '../../../data/content.js';
+import { useContent } from '../../../content/ContentContext.jsx';
+import { imageProps } from '../../../content/utils.js';
 
 const ICONS = { bean: Bean, leaf: Leaf, flame: Flame, mountain: Mountain };
 
 export default function WhyChoose() {
   const ref = useRef(null);
   useReveal(ref);
-  const { why } = home;
+  const { why } = useContent().home;
 
   return (
     <section ref={ref} aria-labelledby="why-title" className="section-pad relative bg-cream">
@@ -21,7 +21,7 @@ export default function WhyChoose() {
             <SectionHeading id="why-title" eyebrow={why.eyebrow} title={why.title} titleClassName="max-w-[12ch]" />
             <div data-reveal="mask" className="media-frame mt-12 aspect-[5/4] lg:aspect-[4/3]">
               <div data-parallax="0.05" className="absolute inset-x-0 -top-[10%] h-[120%] w-full">
-                <Img {...images.pourOver} sizes="(min-width: 1024px) 38vw, 90vw" className="h-full w-full object-cover" />
+                <Img {...imageProps(why.image)} sizes="(min-width: 1024px) 38vw, 90vw" className="h-full w-full object-cover" />
               </div>
             </div>
           </div>
@@ -29,9 +29,9 @@ export default function WhyChoose() {
 
         <ol data-reveal="stagger" className="grid self-end sm:grid-cols-2 lg:col-span-6 lg:col-start-7">
           {why.items.map((item, i) => {
-            const Icon = ICONS[item.icon];
+            const Icon = ICONS[item.icon] || Bean;
             return (
-              <li key={item.title} className="group relative border-t border-espresso/12 py-10 sm:px-8 sm:odd:pl-0 sm:even:border-l sm:even:pr-0 lg:py-14">
+              <li key={i} className="group relative border-t border-espresso/12 py-10 sm:px-8 sm:odd:pl-0 sm:even:border-l sm:even:pr-0 lg:py-14">
                 <span aria-hidden="true" className="absolute left-0 top-0 h-px w-0 bg-milano-red transition-[width] duration-700 ease-[var(--ease-editorial)] group-hover:w-full sm:group-even:left-8" />
                 <div className="flex items-start justify-between">
                   <span className="grid h-14 w-14 place-items-center rounded-full border border-coffee-brown/25 text-coffee-brown transition-colors duration-500 group-hover:border-milano-red group-hover:bg-milano-red group-hover:text-white">

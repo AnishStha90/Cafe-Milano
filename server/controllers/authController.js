@@ -3,6 +3,7 @@ import env from '../config/env.js';
 import { Admin } from '../models/index.js';
 import ApiError from '../utils/ApiError.js';
 import asyncHandler from '../utils/asyncHandler.js';
+import { createCaptcha, verifyCaptcha } from '../utils/captcha.js';
 
 const MAX_FAILED_ATTEMPTS = 5;
 const LOCK_MS = 15 * 60 * 1000;
@@ -23,8 +24,19 @@ function issueSession(res, admin) {
   res.cookie(env.cookieName, token, { ...cookieOptions(), maxAge: decoded.exp * 1000 - Date.now() });
 }
 
+export const captcha = (_req, res) => {
+  res.set('Cache-Control', 'no-store');
+  res.json({ success: true, ...createCaptcha() });
+};
+
 export const login = asyncHandler(async (req, res) => {
-  const { email, password } = req.body;
+  const { email, password, captchaToken, captchaAnswer } = req.body;
+
+  // The image check comes first, so password guessing always needs a solved captcha.
+  if (env.loginCaptcha) {
+    const problem = verifyCaptcha(captchaToken, captchaAnswer);
+    if (problem) throw ApiError.badRequest(problem, [{ field: 'captchaAnswer', message: problem }]);
+  }
   const admin = await Admin.findOne({ email }).select('+password +failedLoginAttempts +lockUntil');
 
   // Same message for unknown email and wrong password to avoid account enumeration.

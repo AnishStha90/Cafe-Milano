@@ -3,6 +3,8 @@ import { body } from 'express-validator';
 export const loginRules = [
   body('email').trim().isEmail().withMessage('Please enter a valid email').normalizeEmail({ gmail_remove_dots: false }),
   body('password').isString().isLength({ min: 1, max: 200 }).withMessage('Password is required'),
+  body('captchaToken').optional().isString().isLength({ max: 1000 }),
+  body('captchaAnswer').optional().isString().isLength({ max: 20 }),
 ];
 
 export const changePasswordRules = [

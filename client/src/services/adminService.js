@@ -24,3 +24,8 @@ export const uploadImage = (file) => {
   form.append('image', file);
   return api.post('/admin/uploads', form).then((r) => r.data.url);
 };
+
+// Website content (page text, contact details, menu, photos)
+export const getContent = () => api.get('/admin/content').then((r) => r.data);
+export const saveContent = (key, data) => api.patch(`/admin/content/${key}`, { data }).then((r) => r.data);
+export const resetContent = (key) => api.delete(`/admin/content/${key}`).then((r) => r.data);

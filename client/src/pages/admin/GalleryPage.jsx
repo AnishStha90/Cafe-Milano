@@ -4,6 +4,7 @@ import { createGalleryItem, deleteGalleryItem, listGallery, updateGalleryItem } 
 import { useAuth } from '../../context/AuthContext.jsx';
 import { AButton, AField, Card, Drawer, Notice, PageTitle, Spinner, StatusPill, inputClass } from '../../components/admin/ui.jsx';
 import ImageInput from '../../components/admin/ImageInput.jsx';
+import { GALLERY_SIZE_BY_ASPECT } from '../../content/imageSizes.js';
 import { galleryCategories } from '../../data/fallbackContent.js';
 import { resolveMediaUrl, titleCase } from '../../utils/format.js';
 
@@ -88,8 +89,6 @@ export default function GalleryPage() {
           <div className="space-y-5">
             <Notice>{message}</Notice>
             <AField label="Title *" error={errors.title}><input className={inputClass} value={editing.title} onChange={set('title')} /></AField>
-            <AField label="Image *" error={errors.image}><ImageInput value={editing.image} onChange={set('image')} /></AField>
-            <AField label="Alt text *" error={errors.alt} hint="Describe the image for screen readers and search engines."><input className={inputClass} value={editing.alt} onChange={set('alt')} /></AField>
             <div className="grid gap-5 sm:grid-cols-2">
               <AField label="Category" error={errors.category}>
                 <select className={inputClass} value={editing.category} onChange={set('category')}>
@@ -102,6 +101,8 @@ export default function GalleryPage() {
                 </select>
               </AField>
             </div>
+            <div><AField label="Image *" error={errors.image} hint="The recommended size follows the Shape chosen above."><ImageInput value={editing.image} onChange={set('image')} size={GALLERY_SIZE_BY_ASPECT[editing.aspect]} /></AField></div>
+            <AField label="Alt text *" error={errors.alt} hint="Describe the image for screen readers and search engines."><input className={inputClass} value={editing.alt} onChange={set('alt')} /></AField>
             <AField label="Display order"><input type="number" min="0" className={inputClass} value={editing.order} onChange={set('order')} /></AField>
             <div className="flex flex-wrap gap-6 text-sm">
               <label className="flex items-center gap-2"><input type="checkbox" checked={editing.published} onChange={set('published')} /> Published</label>

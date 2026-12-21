@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { gsap } from './gsap.js';
-import { site } from '../config/site.js';
+import { officialLogo } from '../config/site.js';
+import { useContent } from '../content/ContentContext.jsx';
+import { resolveMediaUrl } from '../utils/format.js';
 
 const KEY = 'cm-intro-seen';
 const DURATION = 1.5; // seconds the curtain stays before lifting
@@ -26,6 +28,8 @@ export const introDelay = () => (plays && !window.__cmIntroDone ? DURATION - 0.2
  * curtain lifts to reveal the hero. Under 2 s, skipped on reduced motion and on later page views.
  */
 export default function IntroLoader() {
+  const { general } = useContent();
+  const logoSrc = general.logo?.src ? resolveMediaUrl(general.logo.src) : officialLogo.src;
   const ref = useRef(null);
   const [done, setDone] = useState(!plays);
 
@@ -51,7 +55,7 @@ export default function IntroLoader() {
     <div ref={ref} aria-hidden="true" className="fixed inset-0 z-[100] grid place-items-center bg-espresso">
       <div data-inner className="flex w-[min(70vw,340px)] flex-col items-center gap-8">
         <div data-logo className="w-full">
-          <img src={site.logo.src} alt="" width={site.logo.width} height={site.logo.height} className="h-auto w-full" />
+          <img src={logoSrc} alt="" width={officialLogo.width} height={officialLogo.height} className="h-auto w-full object-contain" />
         </div>
         <span className="block h-px w-full overflow-hidden bg-cream/15">
           <span data-bar className="block h-full w-full origin-left bg-milano-red" />

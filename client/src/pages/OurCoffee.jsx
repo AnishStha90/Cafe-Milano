@@ -10,28 +10,25 @@ import useReveal from '../animations/useReveal.js';
 import useApiResource from '../hooks/useApiResource.js';
 import { getProducts } from '../services/contentService.js';
 import { fallbackProducts } from '../data/fallbackContent.js';
-import { images } from '../data/images.js';
+import { useContent } from '../content/ContentContext.jsx';
+import { imageProps } from '../content/utils.js';
 
-const pillars = [
-  { title: 'Origin', text: 'Where each coffee comes from will be listed once verified.' },
-  { title: 'Roast', text: 'Roast levels are shown for every coffee as they are confirmed.' },
-  { title: 'Brewing', text: 'Guidance on brewing each coffee at home or in a café.' },
-];
 
 export default function OurCoffee() {
   const ref = useRef(null);
   const { data: products, loading } = useApiResource((config) => getProducts(undefined, config), fallbackProducts);
   useReveal(ref, [loading]);
+  const { ourCoffee: page } = useContent();
   const hasPlaceholders = products.some((p) => p.isPlaceholder);
 
   return (
     <>
-      <Seo title="Our Coffee" description="Explore the Cafe Milano coffee collection: carefully selected coffee for home, hospitality and business in Nepal." />
+      <Seo title={page.seoTitle} description={page.seoDescription} />
       <PageHero
-        eyebrow="Our Coffee"
-        title={['The Cafe Milano', { text: 'Collection.', accent: true }]}
-        description="Carefully selected coffee for home, hospitality and business, presented with honest information about every cup."
-        image={images.heroBeans}
+        eyebrow={page.hero.eyebrow}
+        title={page.hero.title}
+        description={page.hero.description}
+        image={imageProps(page.hero.image)}
       />
 
       <div ref={ref}>
@@ -39,14 +36,14 @@ export default function OurCoffee() {
           <div className="container-editorial grid gap-12 lg:grid-cols-12">
             <SectionHeading
               id="coffee-intro-title"
-              eyebrow="Our Approach"
-              title={['Coffee Chosen for', { text: 'Character.', accent: true }]}
+              eyebrow={page.approach.eyebrow}
+              title={page.approach.title}
               size="display-md"
               className="lg:col-span-6"
             />
             <ul data-reveal="stagger" className="grid gap-8 sm:grid-cols-3 lg:col-span-6">
-              {pillars.map((p) => (
-                <li key={p.title} className="border-t border-espresso/12 pt-5">
+              {page.approach.pillars.map((p, i) => (
+                <li key={i} className="border-t border-espresso/12 pt-5">
                   <h3 className="font-display text-xl text-espresso">{p.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-muted-strong">{p.text}</p>
                 </li>
@@ -61,12 +58,12 @@ export default function OurCoffee() {
           <div className="container-editorial">
             <div className="mb-16 flex flex-col gap-4 md:mb-24 md:flex-row md:items-end md:justify-between">
               <h2 id="collection-list-title" data-reveal="up" className="display-sm text-espresso">
-                The collection <span className="italic-accent text-coffee-brown">({products.length})</span>
+                {page.collectionHeading} <span className="italic-accent text-coffee-brown">({products.length})</span>
               </h2>
               {hasPlaceholders && (
                 <p data-reveal="up" className="flex max-w-md items-start gap-3 text-sm text-muted-strong">
                   <PlaceholderBadge className="shrink-0">Sample</PlaceholderBadge>
-                  Products marked as samples are placeholders until verified Cafe Milano product details are added.
+                  {page.sampleNote}
                 </p>
               )}
             </div>
@@ -79,15 +76,7 @@ export default function OurCoffee() {
         </section>
       </div>
 
-      <FinalCta
-        content={{
-          title: ['Coffee for Your', { text: 'Business.', accent: true }],
-          description: 'Wholesale & partnerships',
-          primary: { label: 'Business Enquiry', to: '/contact#business-enquiry' },
-          secondary: { label: 'Contact Us', to: '/contact' },
-        }}
-        image={images.cups}
-      />
+      <FinalCta content={page.finalCta} />
     </>
   );
 }

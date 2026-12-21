@@ -9,3 +9,8 @@ export const ROAST_LEVELS = ['light', 'medium-light', 'medium', 'medium-dark', '
 export const EXPERIENCE_INTERESTS = ['tasting', 'brewing', 'education', 'equipment', 'community'];
 
 export const ADMIN_ROLES = ['admin', 'editor'];
+
+// Editable website content sections (see client/src/content/defaults.js).
+export const CONTENT_SECTIONS = [
+  'general', 'contact', 'footer', 'home', 'business', 'about', 'ourCoffee', 'experience', 'galleryPage', 'contactPage', 'notFound',
+];

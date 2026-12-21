@@ -6,12 +6,12 @@ import { introDelay } from '../../../animations/IntroLoader.jsx';
 import Button from '../../ui/Button.jsx';
 import Img from '../../ui/Img.jsx';
 import RotatingBadge from '../../ui/RotatingBadge.jsx';
-import { images } from '../../../data/images.js';
-import { home } from '../../../data/content.js';
+import { useContent } from '../../../content/ContentContext.jsx';
+import { imageProps } from '../../../content/utils.js';
 
 export default function Hero() {
   const ref = useRef(null);
-  const { hero } = home;
+  const { hero } = useContent().home;
 
   useGsap(ref, (root) => {
     const d = introDelay();
@@ -50,7 +50,7 @@ export default function Hero() {
       <div data-hero-window className="absolute inset-0 -z-20 overflow-hidden">
         <div data-hero-pointer className="absolute -inset-8">
           <div data-hero-media className="h-full w-full will-change-transform" style={{ transform: 'scale(1.1)' }}>
-            <Img {...images.heroPour} sizes="100vw" priority className="h-full w-full object-cover object-[65%_center]" />
+            <Img {...imageProps(hero.image)} sizes="100vw" priority className="h-full w-full object-cover object-[65%_center]" />
           </div>
         </div>
       </div>
@@ -64,7 +64,7 @@ export default function Hero() {
       {/* Vertical brand rail */}
       <p data-hero-side aria-hidden="true" className="absolute left-5 top-1/2 hidden -translate-y-1/2 items-center gap-4 font-ui text-[0.62rem] font-semibold uppercase tracking-[0.4em] text-cream/55 [writing-mode:vertical-rl] rotate-180 xl:flex">
         <span className="h-16 w-px bg-milano-red" />
-        Coffee Importer · Nepal
+        {hero.sideText}
       </p>
 
       <div data-hero-content className="container-editorial relative pb-14 pt-36 md:pb-16 lg:pb-20">
@@ -92,7 +92,7 @@ export default function Hero() {
               <Button to={hero.primaryCta.to}>{hero.primaryCta.label}</Button>
               <Button to={hero.secondaryCta.to} variant="outline-light">{hero.secondaryCta.label}</Button>
             </div>
-            <RotatingBadge className="hidden w-32 shrink-0 md:block lg:w-40" />
+            <RotatingBadge text={hero.badgeText} className="hidden w-32 shrink-0 md:block lg:w-40" />
           </div>
         </div>
       </div>

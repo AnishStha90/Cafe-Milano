@@ -7,7 +7,7 @@ import FormStatus from './FormStatus.jsx';
 
 const schema = { email: [rules.email()] };
 
-export default function NewsletterForm() {
+export default function NewsletterForm({ label = 'Newsletter' }) {
   const { values, errors, status, message, handleChange, handleSubmit } = useForm({
     initialValues: { email: '', website: '', source: 'footer' },
     schema,
@@ -18,7 +18,7 @@ export default function NewsletterForm() {
   return (
     <form noValidate onSubmit={handleSubmit} className="relative">
       <Honeypot value={values.website} onChange={handleChange} />
-      <label htmlFor="newsletter-email" className="eyebrow mb-3 block text-[0.66rem] text-sand">Newsletter</label>
+      <label htmlFor="newsletter-email" className="eyebrow mb-3 block text-[0.66rem] text-sand">{label}</label>
       <div className="flex items-end border-b border-cream/25 focus-within:border-milano-red">
         <input
           id="newsletter-email"

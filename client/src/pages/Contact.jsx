@@ -8,16 +8,18 @@ import BrandIcon from '../components/ui/BrandIcons.jsx';
 import PlaceholderBadge from '../components/ui/PlaceholderBadge.jsx';
 import { Eyebrow } from '../components/ui/SectionHeading.jsx';
 import useReveal from '../animations/useReveal.js';
-import { site } from '../config/site.js';
+import { useContent } from '../content/ContentContext.jsx';
+import { safeMapUrl, socialLinks } from '../content/utils.js';
+import SplitWords from '../animations/SplitWords.jsx';
 
-function Detail({ icon: Icon, label, value, href }) {
+function Detail({ icon: Icon, label, value, href, multiline }) {
   return (
     <li className="flex gap-5 border-t border-espresso/12 py-6">
       <Icon aria-hidden="true" strokeWidth={1.4} className="mt-0.5 h-5 w-5 shrink-0 text-coffee-brown" />
       <div>
         <p className="eyebrow text-[0.62rem] text-muted-strong">{label}</p>
         {value ? (
-          href ? <a href={href} className="mt-1.5 block text-lg text-espresso hover:text-coffee-brown">{value}</a> : <p className="mt-1.5 text-lg text-espresso">{value}</p>
+          href ? <a href={href} className="mt-1.5 block text-lg text-espresso hover:text-coffee-brown">{value}</a> : <p className={`mt-1.5 text-lg text-espresso ${multiline ? 'whitespace-pre-line' : ''}`}>{value}</p>
         ) : (
           <p className="mt-2"><PlaceholderBadge>To be confirmed</PlaceholderBadge></p>
         )}
@@ -29,16 +31,17 @@ function Detail({ icon: Icon, label, value, href }) {
 export default function Contact() {
   const ref = useRef(null);
   useReveal(ref);
-  const { contact } = site;
+  const { contact, contactPage: page } = useContent();
+  const mapUrl = safeMapUrl(contact.mapEmbedUrl);
 
   return (
     <>
-      <Seo title="Contact Us" description="Get in touch with Cafe Milano for general, wholesale, distribution and partnership enquiries." />
+      <Seo title={page.seoTitle} description={page.seoDescription} />
       <PageHero
         variant="plain"
-        eyebrow="Contact"
-        title={['Let’s Talk', { text: 'Coffee.', accent: true }]}
-        description="Questions, ideas or business opportunities — we would love to hear from you."
+        eyebrow={page.eyebrow}
+        title={page.title}
+        description={page.description}
       />
 
       <div ref={ref}>
@@ -46,15 +49,15 @@ export default function Contact() {
           <div className="container-editorial grid gap-16 lg:grid-cols-12 lg:gap-10">
             <div className="lg:col-span-4">
               <ul data-reveal="stagger" aria-label="Contact details">
-                <Detail icon={MapPin} label="Address" value={contact.address} />
+                <Detail icon={MapPin} label="Address" value={contact.address} multiline />
                 <Detail icon={Mail} label="Email" value={contact.email} href={contact.email ? `mailto:${contact.email}` : undefined} />
                 <Detail icon={Phone} label="Phone" value={contact.phone} href={contact.phone ? `tel:${contact.phone.replace(/\s/g, '')}` : undefined} />
                 <Detail icon={Clock} label="Hours" value={contact.hours} />
               </ul>
               <div data-reveal="up" className="border-t border-espresso/12 pt-6">
-                <p className="eyebrow mb-4 text-[0.62rem] text-muted-strong">Follow</p>
+                <p className="eyebrow mb-4 text-[0.62rem] text-muted-strong">{page.followLabel}</p>
                 <ul className="flex gap-2" aria-label="Social media">
-                  {site.social.map((s) => (
+                  {socialLinks(contact).map((s) => (
                     <li key={s.label}>
                       {s.url ? (
                         <a href={s.url} target="_blank" rel="noopener noreferrer" aria-label={s.label} className="grid h-11 w-11 place-items-center border border-espresso/20 text-espresso hover:border-espresso">
@@ -74,10 +77,8 @@ export default function Contact() {
 
             <div className="lg:col-span-7 lg:col-start-6">
               <div data-reveal="up" className="mb-10">
-                <Eyebrow>General enquiries</Eyebrow>
-                <h2 id="contact-form-title" className="display-md mt-5 text-espresso">
-                  Send us a <span className="italic-accent text-coffee-brown">message.</span>
-                </h2>
+                <Eyebrow>{page.formEyebrow}</Eyebrow>
+                <SplitWords as="h2" id="contact-form-title" parts={page.formTitle} className="display-md mt-5 text-espresso" accentClassName="italic-accent text-coffee-brown" />
               </div>
               <div data-reveal="up">
                 <ContactForm />
@@ -89,10 +90,10 @@ export default function Contact() {
         {/* Map placeholder until the address is confirmed */}
         <section aria-label="Location" className="bg-cream pb-6">
           <div className="container-editorial">
-            {contact.mapEmbedUrl ? (
+            {mapUrl ? (
               <iframe
                 title="Cafe Milano location map"
-                src={contact.mapEmbedUrl}
+                src={mapUrl}
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
                 className="aspect-[16/7] w-full border-0 grayscale-[30%]"
@@ -112,9 +113,9 @@ export default function Contact() {
                 </svg>
                 <div className="relative px-6">
                   <MapPin aria-hidden="true" className="mx-auto h-8 w-8 text-milano-red" strokeWidth={1.4} />
-                  <p className="display-sm mt-5">Location coming soon</p>
+                  <p className="display-sm mt-5">{page.mapComingTitle}</p>
                   <p className="mx-auto mt-3 max-w-sm text-sm text-cream/65">
-                    The map will appear here once the Cafe Milano address is confirmed.
+                    {page.mapComingText}
                   </p>
                 </div>
               </div>

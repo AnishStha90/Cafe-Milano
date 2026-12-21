@@ -8,6 +8,8 @@ import ResourcePage from './ResourcePage.jsx';
 import ProductsPage from './ProductsPage.jsx';
 import GalleryPage from './GalleryPage.jsx';
 import AccountPage from './AccountPage.jsx';
+import ContentEditor, { ContentIndex } from './ContentPage.jsx';
+import HelpArticle, { HelpIndex } from './HelpPage.jsx';
 
 function RequireAuth({ children }) {
   const { admin, checking } = useAuth();
@@ -28,6 +30,10 @@ export default function AdminApp() {
           <Route path="products" element={<ProductsPage />} />
           <Route path="gallery" element={<GalleryPage />} />
           <Route path="account" element={<AccountPage />} />
+          <Route path="content" element={<ContentIndex />} />
+          <Route path="content/:section" element={<ContentEditor />} />
+          <Route path="help" element={<HelpIndex />} />
+          <Route path="help/:slug" element={<HelpArticle />} />
         </Route>
         <Route path="*" element={<Navigate to="/admin" replace />} />
       </Routes>

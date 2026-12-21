@@ -3,8 +3,8 @@ import { Building2, Handshake, MessageSquare, Truck } from 'lucide-react';
 import useReveal from '../../animations/useReveal.js';
 import SectionHeading from '../ui/SectionHeading.jsx';
 import BusinessEnquiryForm from '../forms/BusinessEnquiryForm.jsx';
-import { home } from '../../data/content.js';
-import { site } from '../../config/site.js';
+import { useContent } from '../../content/ContentContext.jsx';
+import { BUSINESS_TYPES } from '../../content/constants.js';
 import cn from '../../utils/cn.js';
 
 const ICONS = { wholesale: Building2, distribution: Truck, partnership: Handshake, general: MessageSquare };
@@ -14,7 +14,8 @@ export default function BusinessEnquiry({ id = 'business-enquiry', headingLevel 
   const ref = useRef(null);
   useReveal(ref);
   const [preset, setPreset] = useState('');
-  const { business } = home;
+  const { business, contact } = useContent();
+  const categories = BUSINESS_TYPES.map((value) => ({ value, ...business.categories[value] }));
 
   return (
     <section id={id} ref={ref} aria-labelledby={`${id}-title`} className="section-pad relative scroll-mt-24 bg-cream">
@@ -24,7 +25,7 @@ export default function BusinessEnquiry({ id = 'business-enquiry', headingLevel 
           <p data-reveal="up" className="lead mt-8 max-w-md text-muted-strong">{business.description}</p>
 
           <ul data-reveal="stagger" className="mt-12 border-t border-espresso/12" aria-label="Enquiry categories">
-            {business.categories.map((c) => {
+            {categories.map((c) => {
               const Icon = ICONS[c.value];
               const active = preset === c.value;
               return (
@@ -49,16 +50,16 @@ export default function BusinessEnquiry({ id = 'business-enquiry', headingLevel 
               );
             })}
           </ul>
-          {site.contact.businessEmail && (
+          {contact.businessEmail && (
             <p data-reveal="up" className="mt-8 text-sm text-muted-strong">
-              Prefer email? <a href={`mailto:${site.contact.businessEmail}`} className="text-espresso underline underline-offset-4">{site.contact.businessEmail}</a>
+              {business.emailPrompt} <a href={`mailto:${contact.businessEmail}`} className="text-espresso underline underline-offset-4">{contact.businessEmail}</a>
             </p>
           )}
         </div>
 
         <div id={`${id}-form`} data-reveal="up" className="bg-white px-6 py-10 shadow-[0_30px_80px_-40px_rgb(38_24_17/0.35)] sm:px-10 sm:py-12 lg:col-span-6 lg:col-start-7 lg:self-start lg:px-14 lg:py-14">
-          <p className="eyebrow mb-2 text-coffee-brown">Enquiry form</p>
-          <p className="mb-10 font-display text-2xl text-espresso">Tell us about your business.</p>
+          <p className="eyebrow mb-2 text-coffee-brown">{business.formEyebrow}</p>
+          <p className="mb-10 font-display text-2xl text-espresso">{business.formTitle}</p>
           <BusinessEnquiryForm presetType={preset} />
         </div>
       </div>

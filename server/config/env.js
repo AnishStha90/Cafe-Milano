@@ -38,6 +38,8 @@ const env = {
   },
   uploadMaxBytes: Number(process.env.UPLOAD_MAX_BYTES) || 5 * 1024 * 1024,
   serveClient: process.env.SERVE_CLIENT === 'true',
+  // Image captcha on the admin sign-in. Always on in production; LOGIN_CAPTCHA=false turns it off for local testing only.
+  loginCaptcha: process.env.NODE_ENV === 'production' || process.env.LOGIN_CAPTCHA !== 'false',
   trustProxy: process.env.TRUST_PROXY || 'loopback',
 };
 

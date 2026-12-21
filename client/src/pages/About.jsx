@@ -8,8 +8,8 @@ import PlaceholderBadge from '../components/ui/PlaceholderBadge.jsx';
 import Divider from '../components/ui/Divider.jsx';
 import FloatingBeans from '../components/ui/FloatingBeans.jsx';
 import useReveal from '../animations/useReveal.js';
-import { images } from '../data/images.js';
-import { about } from '../data/content.js';
+import { useContent } from '../content/ContentContext.jsx';
+import { imageProps } from '../content/utils.js';
 
 function renderPara(text) {
   // Paragraphs beginning with [PLACEHOLDER] get a visible badge instead of the raw marker.
@@ -27,11 +27,12 @@ function renderPara(text) {
 export default function About() {
   const ref = useRef(null);
   useReveal(ref);
+  const { about } = useContent();
 
   return (
     <>
-      <Seo title="About Us" description="Cafe Milano is a coffee importer bringing carefully selected coffee and exceptional coffee experiences closer to Nepal." />
-      <PageHero eyebrow={about.hero.eyebrow} title={about.hero.title} description={about.hero.description} image={images.latteArt} />
+      <Seo title={about.seoTitle} description={about.seoDescription} />
+      <PageHero eyebrow={about.hero.eyebrow} title={about.hero.title} description={about.hero.description} image={imageProps(about.hero.image)} />
 
       <div ref={ref}>
         {/* Our Story */}
@@ -48,13 +49,13 @@ export default function About() {
             </div>
             <div className="grid grid-cols-5 gap-4 lg:col-span-6 lg:col-start-7">
               <div data-reveal="mask" className="media-frame col-span-3 aspect-[3/4]">
-                <Img {...images.heroBeans} sizes="(min-width: 1024px) 28vw, 60vw" className="h-full w-full object-cover" />
+                <Img {...imageProps(about.story.imageMain)} sizes="(min-width: 1024px) 28vw, 60vw" className="h-full w-full object-cover" />
               </div>
               <div className="col-span-2 flex flex-col justify-end gap-4">
                 <div data-reveal="mask" data-delay="0.2" className="media-frame aspect-square">
-                  <Img {...images.blackCup} sizes="(min-width: 1024px) 18vw, 40vw" className="h-full w-full object-cover" />
+                  <Img {...imageProps(about.story.imageSmall)} sizes="(min-width: 1024px) 18vw, 40vw" className="h-full w-full object-cover" />
                 </div>
-                <p data-reveal="up" className="font-display text-lg italic leading-snug text-coffee-brown">“A cup of coffee can be something more.”</p>
+                {about.story.quote && <p data-reveal="up" className="font-display text-lg italic leading-snug text-coffee-brown">{about.story.quote}</p>}
               </div>
             </div>
           </div>
@@ -79,7 +80,7 @@ export default function About() {
             <div className="grid gap-12 lg:grid-cols-12">
               <div data-reveal="mask" className="media-frame aspect-[4/3] lg:col-span-7 lg:aspect-auto lg:min-h-[520px]">
                 <div data-parallax="0.06" className="absolute inset-x-0 -top-[10%] h-[120%] w-full">
-                  <Img {...images.pourOver} sizes="(min-width: 1024px) 55vw, 100vw" className="h-full w-full object-cover" />
+                  <Img {...imageProps(about.commitment.image)} sizes="(min-width: 1024px) 55vw, 100vw" className="h-full w-full object-cover" />
                 </div>
               </div>
               <div className="lg:col-span-4 lg:col-start-9 lg:self-center">
@@ -89,7 +90,7 @@ export default function About() {
                 </h2>
                 <ol data-reveal="stagger" className="space-y-10">
                   {about.commitment.items.map((item, i) => (
-                    <li key={item.title} className="flex gap-6 border-t border-espresso/12 pt-6">
+                    <li key={i} className="flex gap-6 border-t border-espresso/12 pt-6">
                       <span aria-hidden="true" className="font-display text-sm italic text-muted">0{i + 1}</span>
                       <div>
                         <h3 className="font-display text-2xl text-espresso">{item.title}</h3>
@@ -110,8 +111,8 @@ export default function About() {
           <div className="container-editorial">
             <SectionHeading id="values-title" eyebrow={about.values.eyebrow} title={about.values.title} align="center" className="max-w-3xl" />
             <ul data-reveal="stagger" className="mt-16 grid gap-px bg-espresso/10 sm:grid-cols-2 lg:mt-24 lg:grid-cols-4">
-              {about.values.items.map((v) => (
-                <li key={v.title} className="group bg-cream p-8 transition-colors duration-500 hover:bg-white lg:p-10">
+              {about.values.items.map((v, i) => (
+                <li key={i} className="group bg-cream p-8 transition-colors duration-500 hover:bg-white lg:p-10">
                   <span aria-hidden="true" className="mb-10 block h-2 w-2 rounded-full bg-coffee-green transition-transform duration-500 group-hover:scale-150" />
                   <h3 className="display-sm text-espresso">{v.title}</h3>
                   <p className="mt-4 text-[0.95rem] leading-relaxed text-muted-strong">{v.text}</p>
@@ -122,15 +123,7 @@ export default function About() {
         </section>
       </div>
 
-      <FinalCta
-        content={{
-          title: ['Discover Coffee', { text: 'With Cafe Milano.', accent: true }],
-          description: 'Explore our collection',
-          primary: { label: 'Explore Our Coffee', to: '/our-coffee' },
-          secondary: { label: 'Contact Us', to: '/contact' },
-        }}
-        image={images.blackCup}
-      />
+      <FinalCta content={about.finalCta} />
     </>
   );
 }

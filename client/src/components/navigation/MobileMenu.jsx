@@ -1,16 +1,19 @@
 import { useEffect, useRef } from 'react';
-import { NavLink } from 'react-router-dom';
 import { motion } from 'motion/react';
 import { X } from 'lucide-react';
 import Logo from '../ui/Logo.jsx';
 import Button from '../ui/Button.jsx';
 import BrandIcon from '../ui/BrandIcons.jsx';
-import { businessCta, navigation, site } from '../../config/site.js';
+import { useContent } from '../../content/ContentContext.jsx';
+import { socialLinks } from '../../content/utils.js';
 import { ease } from '../../animations/variants.js';
 import cn from '../../utils/cn.js';
+import MenuLink from './MenuLink.jsx';
 
 export default function MobileMenu({ onClose }) {
   const panelRef = useRef(null);
+  const { general, contact } = useContent();
+  const { navigation, businessCta } = general;
 
   // Lock scroll, close on Escape, keep focus inside the dialog.
   useEffect(() => {
@@ -57,10 +60,9 @@ export default function MobileMenu({ onClose }) {
       <nav aria-label="Mobile" className="container-editorial flex flex-1 flex-col justify-center py-8">
         <motion.ul initial="hidden" animate="show" variants={{ show: { transition: { staggerChildren: 0.06, delayChildren: 0.25 } } }}>
           {navigation.map((item, i) => (
-            <motion.li key={item.to} variants={{ hidden: { opacity: 0, y: 30 }, show: { opacity: 1, y: 0, transition: { duration: 0.7, ease } } }} className="border-b border-cream/10">
-              <NavLink
+            <motion.li key={i} variants={{ hidden: { opacity: 0, y: 30 }, show: { opacity: 1, y: 0, transition: { duration: 0.7, ease } } }} className="border-b border-cream/10">
+              <MenuLink
                 to={item.to}
-                end={item.to === '/'}
                 onClick={onClose}
                 className={({ isActive }) => cn('flex items-baseline gap-4 py-4 font-display text-[2rem] leading-none sm:text-5xl', isActive ? 'text-white' : 'text-cream/75')}
               >
@@ -70,7 +72,7 @@ export default function MobileMenu({ onClose }) {
                     <span className={cn(isActive && 'italic-accent')}>{item.label}</span>
                   </>
                 )}
-              </NavLink>
+              </MenuLink>
             </motion.li>
           ))}
         </motion.ul>
@@ -83,7 +85,7 @@ export default function MobileMenu({ onClose }) {
       >
         <Button to={businessCta.to} onClick={onClose} className="w-full sm:w-auto">{businessCta.label}</Button>
         <ul className="flex gap-2" aria-label="Social media">
-          {site.social.map((s) => (
+          {socialLinks(contact).map((s) => (
             <li key={s.label}>
               {s.url ? (
                 <a href={s.url} target="_blank" rel="noopener noreferrer" aria-label={s.label} className="grid h-11 w-11 place-items-center border border-cream/20 hover:border-cream">

@@ -1,13 +1,14 @@
 import { useEffect, useState } from 'react';
-import { NavLink, useLocation } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
 import { Menu } from 'lucide-react';
 import { AnimatePresence } from 'motion/react';
 import Logo from '../ui/Logo.jsx';
 import Button from '../ui/Button.jsx';
 import MobileMenu from './MobileMenu.jsx';
 import useScrolled from '../../hooks/useScrolled.js';
-import { businessCta, navigation } from '../../config/site.js';
+import { useContent } from '../../content/ContentContext.jsx';
 import cn from '../../utils/cn.js';
+import MenuLink from './MenuLink.jsx';
 
 // Routes whose hero is a dark full-bleed image: the navbar starts transparent with light text.
 const DARK_HERO_ROUTES = ['/', '/about', '/our-coffee', '/experience-center'];
@@ -16,6 +17,9 @@ export default function Navbar() {
   const { pathname } = useLocation();
   const scrolled = useScrolled(60);
   const [open, setOpen] = useState(false);
+  const { general } = useContent();
+  const navigation = general.navigation;
+  const businessCta = general.businessCta;
   const overHero = DARK_HERO_ROUTES.includes(pathname) && !scrolled;
 
   useEffect(() => setOpen(false), [pathname]);
@@ -33,11 +37,10 @@ export default function Navbar() {
           <Logo priority className={cn('shrink-0 transition-[width] duration-500', scrolled ? 'w-[132px] lg:w-[150px]' : 'w-[148px] lg:w-[178px]')} />
 
           <ul className="hidden items-center gap-1 xl:flex">
-            {navigation.map((item) => (
-              <li key={item.to}>
-                <NavLink
+            {navigation.map((item, idx) => (
+              <li key={idx}>
+                <MenuLink
                   to={item.to}
-                  end={item.to === '/'}
                   className={({ isActive }) =>
                     cn(
                       'group relative inline-flex min-h-11 items-center px-3.5 font-ui text-[0.74rem] font-semibold uppercase tracking-[0.16em] transition-colors duration-300',
@@ -57,7 +60,7 @@ export default function Navbar() {
                       />
                     </>
                   )}
-                </NavLink>
+                </MenuLink>
               </li>
             ))}
           </ul>

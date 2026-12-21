@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 import cn from '../../utils/cn.js';
+import { isExternal, safeHref } from '../../content/utils.js';
+import SmartLink from './SmartLink.jsx';
 
 const base =
   'group relative inline-flex min-h-12 items-center whitespace-nowrap justify-center gap-3 overflow-hidden px-7 py-3.5 font-ui text-[0.8rem] font-semibold uppercase tracking-[0.16em] transition-[color,background-color,border-color,transform] duration-500 ease-[var(--ease-editorial)] focus-visible:outline-offset-4 disabled:pointer-events-none disabled:opacity-60';
@@ -44,7 +46,14 @@ export default function Button({ to, href, variant = 'primary', icon = true, cla
   );
   const classes = cn(base, variants[variant], className);
 
-  if (to) return <Link to={to} className={classes} {...rest}>{content}</Link>;
+  if (to) {
+    const target = safeHref(to) || '/';
+    if (isExternal(target)) {
+      const newTab = /^https?:/i.test(target);
+      return <a href={target} className={classes} {...(newTab ? { target: '_blank', rel: 'noopener noreferrer' } : {})} {...rest}>{content}</a>;
+    }
+    return <Link to={target} className={classes} {...rest}>{content}</Link>;
+  }
   if (href) return <a href={href} className={classes} {...rest}>{content}</a>;
   return <button className={classes} type="button" {...rest}>{content}</button>;
 }
@@ -52,7 +61,7 @@ export default function Button({ to, href, variant = 'primary', icon = true, cla
 /** Understated editorial text link with an animated underline. */
 export function TextLink({ to, children, className, dark = false }) {
   return (
-    <Link
+    <SmartLink
       to={to}
       className={cn(
         'group inline-flex items-center gap-2 font-ui text-[0.78rem] font-semibold uppercase tracking-[0.18em]',
@@ -66,6 +75,6 @@ export function TextLink({ to, children, className, dark = false }) {
         <span className="absolute bottom-0 left-0 h-px w-full origin-left scale-x-0 bg-milano-red transition-transform delay-150 duration-500 group-hover:scale-x-100" />
       </span>
       <ArrowUpRight aria-hidden="true" className="h-4 w-4 transition-transform duration-500 group-hover:rotate-45" />
-    </Link>
+    </SmartLink>
   );
 }

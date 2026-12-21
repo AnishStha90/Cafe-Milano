@@ -29,16 +29,18 @@ On Windows, use `copy` instead of `cp` in step 2.
 
 ## Content you need to supply (marked "to be confirmed" or "sample" on the site)
 
+Everything is edited in the admin, at http://localhost:5173/admin. The admin's **Help center** has step-by-step guides, and every image field shows its recommended size.
+
 | What | Where to change it |
 | --- | --- |
-| Address, email, phone, opening hours | `client/src/config/site.js` → `contact` |
-| Instagram / Facebook / TikTok / LinkedIn links | `client/src/config/site.js` → `social` |
-| Google Map | `client/src/config/site.js` → `contact.mapEmbedUrl` |
+| Address, email, phone, opening hours, Google Map, social links | Admin → Website content → Contact details & social |
+| Any page text, headline, button, menu link or page photo | Admin → Website content → (pick the page) |
+| Logo, site name, main menu, footer | Admin → Website content → Brand & menu / Footer |
 | Real products (name, origin, roast, pack size, photos) | Admin → Products (untick "Placeholder") |
-| Company story, approved brand introduction | `client/src/data/content.js` → `about.story`, `home.intro` |
-| Experience Center details, confirmed experiences, photos | `client/src/data/content.js` → `experience` |
-| Your own photography (currently Unsplash stock) | `client/src/data/images.js`, Admin → Gallery |
+| Gallery photos | Admin → Gallery |
 | Your domain name | `client/.env` → `VITE_SITE_URL` |
+
+The admin sign-in has an image security check (captcha). For local testing only, you can turn it off with `LOGIN_CAPTCHA=false` in `server/.env`; it is always on in production.
 
 ## Known issues and limitations
 

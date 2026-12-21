@@ -11,10 +11,12 @@ import { getGallery } from '../services/contentService.js';
 import { fallbackGallery, galleryCategories } from '../data/fallbackContent.js';
 import { ease } from '../animations/variants.js';
 import cn from '../utils/cn.js';
+import { useContent } from '../content/ContentContext.jsx';
 
 export default function Gallery() {
   const ref = useRef(null);
   const [category, setCategory] = useState('all');
+  const { galleryPage: page } = useContent();
   const [open, setOpen] = useState(null);
   const { data, loading } = useApiResource((config) => getGallery(undefined, config), fallbackGallery);
   useReveal(ref, [loading]);
@@ -24,12 +26,12 @@ export default function Gallery() {
 
   return (
     <>
-      <Seo title="Gallery" description="A visual journey through coffee: beans, brewing, craft and the upcoming Cafe Milano Coffee Experience Center." />
+      <Seo title={page.seoTitle} description={page.seoDescription} />
       <PageHero
         variant="plain"
-        eyebrow="Gallery"
-        title={['The Art', { text: 'of Coffee.', accent: true }]}
-        description="Beans, brewing, craft and the spaces where coffee is shared. Experience Center images are conceptual."
+        eyebrow={page.eyebrow}
+        title={page.title}
+        description={page.description}
       />
 
       <section ref={ref} aria-label="Gallery" className="bg-cream pb-24 md:pb-36">
@@ -52,7 +54,7 @@ export default function Gallery() {
                     )}
                   >
                     {active && <motion.span layoutId="gallery-tab" className="absolute inset-0 -z-10 bg-espresso" transition={{ duration: 0.5, ease }} />}
-                    {c.label}
+                    {page.categories[c.value] || c.label}
                     <span className={cn('text-[0.65rem]', active ? 'text-sand' : 'text-muted')}>{count}</span>
                   </button>
                 );
@@ -77,7 +79,7 @@ export default function Gallery() {
               </AnimatePresence>
             </motion.div>
           </LayoutGroup>
-          {items.length === 0 && <p className="py-20 text-center text-muted-strong">No images in this category yet.</p>}
+          {items.length === 0 && <p className="py-20 text-center text-muted-strong">{page.emptyText}</p>}
         </div>
       </section>
 

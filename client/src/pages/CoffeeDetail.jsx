@@ -12,12 +12,15 @@ import useReveal from '../animations/useReveal.js';
 import useApiResource from '../hooks/useApiResource.js';
 import { getProduct, getProducts } from '../services/contentService.js';
 import { fallbackProducts, roastLabels } from '../data/fallbackContent.js';
-import { site } from '../config/site.js';
+import { useContent } from '../content/ContentContext.jsx';
+import SplitWords from '../animations/SplitWords.jsx';
 import NotFound from './NotFound.jsx';
 
 export default function CoffeeDetail() {
   const { slug } = useParams();
   const ref = useRef(null);
+  const { general, ourCoffee } = useContent();
+  const t = ourCoffee.detail;
   const fallback = fallbackProducts.find((p) => p.slug === slug) || null;
   const { data: product, loading, error } = useApiResource((config) => getProduct(slug, config), fallback, [slug]);
   const { data: all } = useApiResource((config) => getProducts(undefined, config), fallbackProducts);
@@ -38,7 +41,7 @@ export default function CoffeeDetail() {
     <>
       <Seo
         title={product.name}
-        description={product.shortDescription || site.description}
+        description={product.shortDescription || general.seoDescription}
         image={product.image?.url}
         jsonLd={{
           '@context': 'https://schema.org',
@@ -46,13 +49,13 @@ export default function CoffeeDetail() {
           name: product.name,
           description: product.shortDescription,
           image: product.image?.url,
-          brand: { '@type': 'Brand', name: site.name },
+          brand: { '@type': 'Brand', name: general.siteName },
         }}
       />
       <div ref={ref} className="bg-cream pt-28 md:pt-36">
         <div className="container-editorial">
           <Link to="/our-coffee" className="group inline-flex min-h-11 items-center gap-2 font-ui text-xs font-semibold uppercase tracking-[0.18em] text-muted-strong hover:text-espresso">
-            <ArrowLeft aria-hidden="true" className="h-4 w-4 transition-transform group-hover:-translate-x-1" /> All coffee
+            <ArrowLeft aria-hidden="true" className="h-4 w-4 transition-transform group-hover:-translate-x-1" /> {t.backLink}
           </Link>
         </div>
 
@@ -64,7 +67,7 @@ export default function CoffeeDetail() {
           </div>
           <div className="lg:col-span-5 lg:col-start-8 lg:pt-10">
             <div data-reveal="up" className="flex flex-wrap items-center gap-4">
-              <Eyebrow>Cafe Milano Coffee</Eyebrow>
+              <Eyebrow>{t.eyebrow}</Eyebrow>
               {product.isPlaceholder && <PlaceholderBadge />}
             </div>
             <h1 data-reveal="up" className="display-lg mt-6 text-espresso">{product.name}</h1>
@@ -83,7 +86,7 @@ export default function CoffeeDetail() {
 
             {product.tastingNotes?.length > 0 && (
               <div data-reveal="up" className="mt-10">
-                <h2 className="eyebrow text-[0.62rem] text-coffee-brown">Tasting notes</h2>
+                <h2 className="eyebrow text-[0.62rem] text-coffee-brown">{t.tastingNotesHeading}</h2>
                 <ul className="mt-4 flex flex-wrap gap-2">
                   {product.tastingNotes.map((n, i) => (
                     <li key={i} className="border border-espresso/15 px-3 py-1.5 text-sm text-espresso/80">{n}</li>
@@ -94,8 +97,8 @@ export default function CoffeeDetail() {
 
             {/* Future ecommerce: price, pack-size selector and add-to-cart slot in here. */}
             <div data-reveal="up" className="mt-12 flex flex-col gap-3 sm:flex-row">
-              <Button to="/contact#business-enquiry">Enquire About This Coffee</Button>
-              <Button to="/our-coffee" variant="outline-dark" icon={false}>Back to Collection</Button>
+              <Button to={t.enquireCta.to}>{t.enquireCta.label}</Button>
+              <Button to="/our-coffee" variant="outline-dark" icon={false}>{t.backCta}</Button>
             </div>
           </div>
         </article>
@@ -103,9 +106,7 @@ export default function CoffeeDetail() {
         {related.length > 0 && (
           <section aria-labelledby="related-title" className="border-t border-espresso/10 bg-cream-deep py-20 md:py-28">
             <div className="container-editorial">
-              <h2 id="related-title" data-reveal="up" className="display-md mb-14 text-espresso">
-                More from the <span className="italic-accent text-coffee-brown">collection</span>
-              </h2>
+              <SplitWords as="h2" id="related-title" data-reveal="up" parts={t.relatedHeading} className="display-md mb-14 text-espresso" accentClassName="italic-accent text-coffee-brown" />
               <div data-reveal="stagger" className="grid gap-14 md:grid-cols-3 md:gap-8">
                 {related.map((p, i) => <ProductCard key={p.id || p.slug} product={p} index={i} />)}
               </div>

@@ -4,11 +4,14 @@ import SplitWords from '../../animations/SplitWords.jsx';
 import Button from '../ui/Button.jsx';
 import Img from '../ui/Img.jsx';
 import FloatingBeans from '../ui/FloatingBeans.jsx';
-import { images } from '../../data/images.js';
-import { home } from '../../data/content.js';
+import { useContent } from '../../content/ContentContext.jsx';
+import { imageProps } from '../../content/utils.js';
 
-export default function FinalCta({ content = home.finalCta, image = images.heroBeans }) {
+export default function FinalCta({ content: override }) {
   const ref = useRef(null);
+  const home = useContent().home;
+  const content = override || home.finalCta;
+  const image = imageProps(content.image);
   useReveal(ref);
 
   return (

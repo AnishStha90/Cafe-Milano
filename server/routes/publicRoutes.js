@@ -6,6 +6,7 @@ import { businessEnquiryRules, contactRules, launchNotificationRules, newsletter
 import { submitBusinessEnquiry, submitContact, subscribeLaunch, subscribeNewsletter } from '../controllers/formController.js';
 import { getPublishedProduct, listPublishedProducts } from '../controllers/productController.js';
 import { listPublishedGallery } from '../controllers/galleryController.js';
+import { getPublicContent } from '../controllers/contentController.js';
 
 const router = Router();
 
@@ -19,5 +20,6 @@ router.post('/launch-notifications', formLimiter, honeypot, launchNotificationRu
 router.get('/products', listPublishedProducts);
 router.get('/products/:slug', getPublishedProduct);
 router.get('/gallery', listPublishedGallery);
+router.get('/content', getPublicContent);
 
 export default router;

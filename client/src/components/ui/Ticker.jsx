@@ -25,6 +25,8 @@ export default function Ticker({ items, baseVelocity = -2.2, className, tone = '
     baseX.set(baseX.get() + move);
   });
 
+  if (!items?.length) return null;
+
   const row = (
     <span className="flex shrink-0 items-center">
       {items.map((item, i) => (

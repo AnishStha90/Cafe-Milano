@@ -2,7 +2,8 @@ import { useEffect } from 'react';
 import useForm from '../../hooks/useForm.js';
 import { rules } from '../../utils/validators.js';
 import { submitBusinessEnquiry } from '../../services/formsService.js';
-import { home } from '../../data/content.js';
+import { useContent } from '../../content/ContentContext.jsx';
+import { BUSINESS_TYPES } from '../../content/constants.js';
 import { Honeypot, SelectField, TextArea, TextField } from './Field.jsx';
 import FormStatus from './FormStatus.jsx';
 import SubmitButton from './SubmitButton.jsx';
@@ -17,9 +18,10 @@ const schema = {
   enquiryType: [rules.required('Enquiry type')],
   message: [rules.required('Message'), rules.minLength('Message', 10), rules.maxLength('Message', 3000)],
 };
-const options = home.business.categories.map((c) => ({ value: c.value, label: c.label }));
 
 export default function BusinessEnquiryForm({ dark = false, presetType, className }) {
+  const { business } = useContent();
+  const options = BUSINESS_TYPES.map((value) => ({ value, label: business.categories[value]?.label || value }));
   const { values, errors, status, message, handleChange, handleBlur, handleSubmit, setField } = useForm({
     initialValues,
     schema,

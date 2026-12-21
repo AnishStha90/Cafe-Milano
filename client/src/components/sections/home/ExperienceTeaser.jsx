@@ -5,8 +5,8 @@ import useReveal from '../../../animations/useReveal.js';
 import SectionHeading from '../../ui/SectionHeading.jsx';
 import Button from '../../ui/Button.jsx';
 import Img from '../../ui/Img.jsx';
-import { images } from '../../../data/images.js';
-import { home } from '../../../data/content.js';
+import { useContent } from '../../../content/ContentContext.jsx';
+import { imageProps } from '../../../content/utils.js';
 
 /**
  * The Experience Center announcement — the homepage's signature moment.
@@ -16,7 +16,7 @@ import { home } from '../../../data/content.js';
 export default function ExperienceTeaser() {
   const ref = useRef(null);
   useReveal(ref);
-  const { experience } = home;
+  const { experience } = useContent().home;
 
   useGsap(ref, (root) => {
     gsap.fromTo(
@@ -37,7 +37,7 @@ export default function ExperienceTeaser() {
       {/* Oversized label */}
       <div aria-hidden="true" className="pointer-events-none select-none overflow-hidden">
         <p data-exp-marquee className="whitespace-nowrap font-display text-[22vw] font-medium leading-[0.85] tracking-[-0.04em] text-transparent [-webkit-text-stroke:1px_rgb(216_197_169/0.28)] lg:text-[16vw]">
-          Coming Soon · Coming Soon
+          {experience.backgroundWord}
         </p>
       </div>
 
@@ -45,12 +45,14 @@ export default function ExperienceTeaser() {
         <div data-exp-stage className="relative">
           <div data-exp-window className="media-frame aspect-[4/5] sm:aspect-[16/10] lg:aspect-[21/9]">
             <div data-exp-img className="h-full w-full">
-              <Img {...images.interior} sizes="100vw" className="h-full w-full object-cover" />
+              <Img {...imageProps(experience.image)} sizes="100vw" className="h-full w-full object-cover" />
             </div>
             <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-espresso/80 via-espresso/10 to-espresso/20" />
-            <span className="absolute right-4 top-4 bg-espresso/70 px-3 py-1.5 font-ui text-[0.6rem] font-semibold uppercase tracking-[0.2em] text-sand backdrop-blur-sm sm:right-6 sm:top-6">
-              Conceptual visual
-            </span>
+            {experience.imageLabel && (
+              <span className="absolute right-4 top-4 bg-espresso/70 px-3 py-1.5 font-ui text-[0.6rem] font-semibold uppercase tracking-[0.2em] text-sand backdrop-blur-sm sm:right-6 sm:top-6">
+                {experience.imageLabel}
+              </span>
+            )}
             <div className="absolute bottom-0 left-0 p-6 sm:p-10">
               <span className="inline-flex items-center gap-3 bg-milano-red px-4 py-2 font-ui text-[0.7rem] font-bold uppercase tracking-[0.3em] text-white">
                 <span aria-hidden="true" className="relative flex h-2 w-2">
@@ -69,7 +71,7 @@ export default function ExperienceTeaser() {
             <p data-reveal="up" className="lead text-cream/75">{experience.description}</p>
             <div data-reveal="up" className="mt-10 flex flex-wrap gap-3">
               <Button to={experience.cta.to}>{experience.cta.label}</Button>
-              <Button to="/experience-center" variant="outline-light">Learn More</Button>
+              <Button to={experience.secondaryCta.to} variant="outline-light">{experience.secondaryCta.label}</Button>
             </div>
           </div>
         </div>

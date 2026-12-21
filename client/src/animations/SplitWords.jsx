@@ -1,13 +1,15 @@
 import { Fragment } from 'react';
 import cn from '../utils/cn.js';
+import { parseTitle } from '../content/utils.js';
 
 /**
  * Renders headline parts as individually masked words for word-by-word reveals.
- * `parts` accepts strings and `{ text, accent }` objects (accent → italic serif highlight).
+ * `parts` accepts a string with *accent* markers, or an array of strings and `{ text, accent }` objects
+ * (accent → italic serif highlight).
  * Screen readers get the full sentence once via aria-label.
  */
 export default function SplitWords({ parts, as: Tag = 'h2', className, accentClassName = 'italic-accent', lineBreakAfterFirst = false, ...rest }) {
-  const list = Array.isArray(parts) ? parts : [parts];
+  const list = parseTitle(parts);
   const label = list.map((p) => (typeof p === 'string' ? p : p.text)).join(' ');
 
   return (

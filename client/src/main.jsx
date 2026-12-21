@@ -11,11 +11,14 @@ import '@fontsource/cormorant-garamond/600-italic.css';
 import './index.css';
 
 import App from './App.jsx';
+import { ContentProvider } from './content/ContentContext.jsx';
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <BrowserRouter>
-      <App />
+      <ContentProvider>
+        <App />
+      </ContentProvider>
     </BrowserRouter>
   </StrictMode>
 );

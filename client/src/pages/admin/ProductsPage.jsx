@@ -4,6 +4,7 @@ import { createProduct, deleteProduct, listProducts, updateProduct } from '../..
 import { useAuth } from '../../context/AuthContext.jsx';
 import { AButton, AField, Card, Drawer, Notice, PageTitle, Spinner, StatusPill, inputClass } from '../../components/admin/ui.jsx';
 import ImageInput from '../../components/admin/ImageInput.jsx';
+import { IMAGE_SIZES } from '../../content/imageSizes.js';
 import { roastLabels } from '../../data/fallbackContent.js';
 
 const empty = {
@@ -115,7 +116,7 @@ export default function ProductsPage() {
             <AField label="Short description" error={errors.shortDescription}><textarea rows={2} className={inputClass} value={editing.shortDescription} onChange={set('shortDescription')} maxLength={300} /></AField>
             <AField label="Full description" error={errors.description}><textarea rows={5} className={inputClass} value={editing.description} onChange={set('description')} maxLength={4000} /></AField>
             <AField label="Tasting notes" hint="Comma separated, up to 8." error={errors.tastingNotes}><input className={inputClass} value={editing.tastingNotes} onChange={set('tastingNotes')} /></AField>
-            <AField label="Image" error={errors['image.url']}><ImageInput value={editing.imageUrl} onChange={set('imageUrl')} /></AField>
+            <AField label="Image" error={errors['image.url']}><ImageInput value={editing.imageUrl} onChange={set('imageUrl')} size={IMAGE_SIZES.product} /></AField>
             <AField label="Image alt text" error={errors['image.alt']}><input className={inputClass} value={editing.imageAlt} onChange={set('imageAlt')} /></AField>
             <AField label="Display order"><input type="number" min="0" className={inputClass} value={editing.order} onChange={set('order')} /></AField>
             <div className="flex flex-wrap gap-6 text-sm">

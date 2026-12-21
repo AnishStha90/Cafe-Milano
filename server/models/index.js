@@ -5,3 +5,4 @@ export { default as NewsletterSubscriber } from './NewsletterSubscriber.js';
 export { default as LaunchNotification } from './LaunchNotification.js';
 export { default as Product } from './Product.js';
 export { default as Gallery } from './Gallery.js';
+export { default as SiteContent } from './SiteContent.js';

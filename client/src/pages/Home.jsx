@@ -8,28 +8,31 @@ import GalleryPreview from '../components/sections/home/GalleryPreview.jsx';
 import BusinessEnquiry from '../components/sections/BusinessEnquiry.jsx';
 import FinalCta from '../components/sections/FinalCta.jsx';
 import Ticker from '../components/ui/Ticker.jsx';
-import { site } from '../config/site.js';
+import { useContent } from '../content/ContentContext.jsx';
+import { siteUrl } from '../config/site.js';
 
 export default function Home() {
+  const { general, home } = useContent();
+  const { tickers } = home;
   return (
     <>
       <Seo
         jsonLd={{
           '@context': 'https://schema.org',
           '@type': 'WebSite',
-          name: site.name,
-          url: `${site.url}/`,
-          description: site.description,
+          name: general.siteName,
+          url: `${siteUrl}/`,
+          description: general.seoDescription,
         }}
       />
       <Hero />
-      <Ticker items={['100% Nepalese Coffee', 'Espresso', 'Carefully Selected', 'Experience Center', 'Wholesale', 'Crafted With Care']} />
+      <Ticker items={tickers.first} />
       <Introduction />
       <CoffeeCollection />
-      <Ticker tone="sand" baseVelocity={1.8} items={['Coming Soon', 'Experience Center', 'Taste', 'Brew', 'Learn', 'Gather']} />
+      <Ticker tone="sand" baseVelocity={1.8} items={tickers.second} />
       <ExperienceTeaser />
       <WhyChoose />
-      <Ticker tone="dark" baseVelocity={-1.6} items={['Discover', 'Cafe Milano', 'Espresso', 'Crafted With Care', 'Share a Cup', '100% Nepalese Coffee']} />
+      <Ticker tone="dark" baseVelocity={-1.6} items={tickers.third} />
       <GalleryPreview />
       <BusinessEnquiry id="home-business-enquiry" />
       <FinalCta />

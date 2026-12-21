@@ -12,6 +12,7 @@ import { createProduct, deleteProduct, listAllProducts, updateProduct } from '..
 import { createGalleryItem, deleteGalleryItem, listAllGallery, updateGalleryItem } from '../controllers/galleryController.js';
 import { createUser, deleteUser, listUsers, updateUser } from '../controllers/userController.js';
 import { ADMIN_ROLES } from '../config/constants.js';
+import { getAdminContent, resetContentSection, saveContentSection } from '../controllers/contentController.js';
 
 const router = Router();
 const adminOnly = requireRole('admin');
@@ -32,6 +33,11 @@ router.get('/gallery', listAllGallery);
 router.post('/gallery', createGalleryRules, validate, createGalleryItem);
 router.patch('/gallery/:id', mongoIdParam(), updateGalleryRules, validate, updateGalleryItem);
 router.delete('/gallery/:id', adminOnly, mongoIdParam(), validate, deleteGalleryItem);
+
+// Website content (all page text, contact details, menu and photos)
+router.get('/content', getAdminContent);
+router.patch('/content/:key', saveContentSection);
+router.delete('/content/:key', adminOnly, resetContentSection);
 
 // Team accounts (admin role only)
 router.get('/users', adminOnly, listUsers);

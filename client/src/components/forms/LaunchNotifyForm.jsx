@@ -2,7 +2,7 @@ import { Check } from 'lucide-react';
 import useForm from '../../hooks/useForm.js';
 import { rules } from '../../utils/validators.js';
 import { subscribeLaunch } from '../../services/formsService.js';
-import { experience } from '../../data/content.js';
+import { useContent } from '../../content/ContentContext.jsx';
 import { Honeypot, TextField } from './Field.jsx';
 import FormStatus from './FormStatus.jsx';
 import SubmitButton from './SubmitButton.jsx';
@@ -12,6 +12,7 @@ const initialValues = { name: '', email: '', interests: [], website: '' };
 const schema = { email: [rules.email()], name: [rules.maxLength('Name', 100)] };
 
 export default function LaunchNotifyForm({ dark = true, showInterests = true }) {
+  const { experience } = useContent();
   const { values, errors, status, message, handleChange, handleBlur, handleSubmit, setField } = useForm({
     initialValues,
     schema,
@@ -34,7 +35,7 @@ export default function LaunchNotifyForm({ dark = true, showInterests = true }) 
             I’m interested in <span className="ml-1 normal-case tracking-normal opacity-70">(optional)</span>
           </legend>
           <div className="flex flex-wrap gap-2">
-            {experience.categories.map((c) => {
+            {experience.planned.items.map((c) => {
               const on = values.interests.includes(c.value);
               return (
                 <button

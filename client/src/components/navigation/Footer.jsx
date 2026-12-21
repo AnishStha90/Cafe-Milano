@@ -1,10 +1,12 @@
-import { Link } from 'react-router-dom';
 import { Mail, MapPin, Phone } from 'lucide-react';
 import Logo from '../ui/Logo.jsx';
 import BrandIcon from '../ui/BrandIcons.jsx';
 import { TextLink } from '../ui/Button.jsx';
 import NewsletterForm from '../forms/NewsletterForm.jsx';
-import { businessCta, navigation, placeholderText, site } from '../../config/site.js';
+import { placeholderText } from '../../config/site.js';
+import { useContent } from '../../content/ContentContext.jsx';
+import { socialLinks } from '../../content/utils.js';
+import SmartLink from '../ui/SmartLink.jsx';
 
 function ContactLine({ icon: Icon, label, value, href }) {
   return (
@@ -24,7 +26,7 @@ function ContactLine({ icon: Icon, label, value, href }) {
 
 export default function Footer() {
   const year = new Date().getFullYear();
-  const { contact } = site;
+  const { general, contact, footer } = useContent();
 
   return (
     <footer className="grain relative overflow-hidden bg-espresso text-cream">
@@ -32,47 +34,46 @@ export default function Footer() {
         <div className="lg:col-span-4">
           <Logo className="w-[210px]" />
           <p className="mt-8 max-w-sm text-[0.95rem] leading-relaxed text-cream/70">
-            Cafe Milano brings carefully selected coffee and exceptional coffee experiences closer to Nepal.
+            {footer.about}
           </p>
           <div className="mt-10 max-w-sm">
-            <NewsletterForm />
+            <NewsletterForm label={footer.newsletterTitle} />
           </div>
         </div>
 
         <nav aria-label="Footer" className="grid grid-cols-2 gap-10 sm:grid-cols-3 lg:col-span-5 lg:col-start-5">
           <div>
-            <h2 className="eyebrow mb-6 text-sand">Explore</h2>
+            <h2 className="eyebrow mb-6 text-sand">{footer.exploreHeading}</h2>
             <ul className="space-y-3 text-[0.95rem]">
-              {navigation.map((item) => (
-                <li key={item.to}><Link to={item.to} className="text-cream/75 transition-colors hover:text-white">{item.label}</Link></li>
+              {general.navigation.map((item, i) => (
+                <li key={i}><SmartLink to={item.to} className="text-cream/75 transition-colors hover:text-white">{item.label}</SmartLink></li>
               ))}
             </ul>
           </div>
           <div>
-            <h2 className="eyebrow mb-6 text-sand">Coffee</h2>
+            <h2 className="eyebrow mb-6 text-sand">{footer.coffeeHeading}</h2>
             <ul className="space-y-3 text-[0.95rem]">
-              <li><Link to="/our-coffee" className="text-cream/75 hover:text-white">Our Coffee</Link></li>
-              <li><Link to="/our-coffee#collection" className="text-cream/75 hover:text-white">The Collection</Link></li>
-              <li><Link to="/experience-center" className="text-cream/75 hover:text-white">Experience Center</Link></li>
-              <li><Link to="/experience-center#notify" className="text-cream/75 hover:text-white">Launch Updates</Link></li>
+              {footer.coffeeLinks.map((item, i) => (
+                <li key={i}><SmartLink to={item.to} className="text-cream/75 hover:text-white">{item.label}</SmartLink></li>
+              ))}
             </ul>
           </div>
           <div className="col-span-2 sm:col-span-1">
-            <h2 className="eyebrow mb-6 text-sand">Business</h2>
-            <p className="mb-5 text-[0.95rem] leading-relaxed text-cream/70">Wholesale, distribution and partnership enquiries are welcome.</p>
-            <TextLink to={businessCta.to} dark>Enquire</TextLink>
+            <h2 className="eyebrow mb-6 text-sand">{footer.businessHeading}</h2>
+            <p className="mb-5 text-[0.95rem] leading-relaxed text-cream/70">{footer.businessText}</p>
+            <TextLink to={footer.businessLink.to} dark>{footer.businessLink.label}</TextLink>
           </div>
         </nav>
 
         <div className="lg:col-span-3 lg:col-start-10">
-          <h2 className="eyebrow mb-6 text-sand">Contact</h2>
+          <h2 className="eyebrow mb-6 text-sand">{footer.contactHeading}</h2>
           <ul className="space-y-4 text-[0.92rem]">
             <ContactLine icon={MapPin} label="Address" value={contact.address || null} />
             <ContactLine icon={Mail} label="Email" value={contact.email} href={contact.email ? `mailto:${contact.email}` : undefined} />
             <ContactLine icon={Phone} label="Phone" value={contact.phone} href={contact.phone ? `tel:${contact.phone.replace(/\s/g, '')}` : undefined} />
           </ul>
           <ul className="mt-8 flex gap-2" aria-label="Social media">
-            {site.social.map((s) => (
+            {socialLinks(contact).map((s) => (
               <li key={s.label}>
                 {s.url ? (
                   <a href={s.url} target="_blank" rel="noopener noreferrer" aria-label={s.label} className="grid h-10 w-10 place-items-center border border-cream/20 transition-colors hover:border-milano-red hover:text-white">
@@ -92,10 +93,10 @@ export default function Footer() {
 
       <div className="container-editorial">
         <div className="flex flex-col gap-4 border-t border-cream/10 py-8 text-xs text-cream/55 sm:flex-row sm:items-center sm:justify-between">
-          <p>© {year} Cafe Milano. All rights reserved.</p>
+          <p>{footer.copyright.replace('{year}', year)}</p>
           <p className="flex items-center gap-2">
             <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-coffee-green" />
-            {site.tagline}
+            {general.tagline}
           </p>
         </div>
       </div>
