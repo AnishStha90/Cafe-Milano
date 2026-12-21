@@ -19,7 +19,6 @@ export default function ProductFeature({ product, index }) {
     <article id={product.slug} aria-labelledby={`${product.slug}-title`} className="grid scroll-mt-28 items-center gap-10 lg:grid-cols-12 lg:gap-10">
       <Link
         to={`/our-coffee/${product.slug}`}
-        data-cursor="View"
         aria-label={`${product.name} — view details`}
         className={cn('group block lg:col-span-6', reverse && 'lg:order-2 lg:col-start-7')}
       >

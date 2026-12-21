@@ -15,7 +15,7 @@ export default function ProductCard({ product, index = 0, className, dark = fals
 
   return (
     <article className={cn('group relative', className)}>
-      <Link to={`/our-coffee/${product.slug}`} data-cursor="View" className="block focus-visible:outline-offset-8" aria-label={`${product.name} — view details`}>
+      <Link to={`/our-coffee/${product.slug}`} className="block focus-visible:outline-offset-8" aria-label={`${product.name} — view details`}>
         <div className="media-frame aspect-[4/5]">
           <Img
             src={product.image?.url}

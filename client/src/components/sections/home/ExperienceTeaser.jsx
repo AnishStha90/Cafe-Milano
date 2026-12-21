@@ -42,7 +42,7 @@ export default function ExperienceTeaser() {
       </div>
 
       <div className="container-editorial relative -mt-[9vw] lg:-mt-[7vw]">
-        <div data-exp-stage data-cursor="Soon" className="relative">
+        <div data-exp-stage className="relative">
           <div data-exp-window className="media-frame aspect-[4/5] sm:aspect-[16/10] lg:aspect-[21/9]">
             <div data-exp-img className="h-full w-full">
               <Img {...images.interior} sizes="100vw" className="h-full w-full object-cover" />
