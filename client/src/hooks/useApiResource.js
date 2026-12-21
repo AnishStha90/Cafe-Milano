@@ -12,8 +12,11 @@ export default function useApiResource(loader, fallback, deps = []) {
     loader({ signal: controller.signal })
       .then((data) => {
         if (controller.signal.aborted) return;
+        // Use the fallback when the API returns nothing, the wrong type, or an empty list.
+        const wrongType = data == null || (Array.isArray(fallback) && !Array.isArray(data));
         const empty = Array.isArray(data) && data.length === 0 && Array.isArray(fallback) && fallback.length > 0;
-        setState({ data: empty ? fallback : data, loading: false, error: null, fromFallback: empty });
+        const useFallback = wrongType || empty;
+        setState({ data: useFallback ? fallback : data, loading: false, error: null, fromFallback: useFallback });
       })
       .catch((error) => {
         if (controller.signal.aborted) return;

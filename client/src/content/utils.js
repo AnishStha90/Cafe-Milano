@@ -2,16 +2,25 @@
 
 const isPlainObject = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 
-/** Deep-merges saved content over the defaults. Objects merge key by key; arrays and values replace. */
+/**
+ * Deep-merges saved content over the defaults. Objects merge key by key; arrays and values replace.
+ * A saved value whose type doesn't match the default (e.g. text where a list is expected, from an
+ * older or partial save) is ignored, so the site always gets usable content.
+ */
 export function mergeContent(defaults, saved) {
-  if (!isPlainObject(saved)) return saved === undefined ? defaults : saved;
-  if (!isPlainObject(defaults)) return saved;
-  const out = { ...defaults };
-  for (const [key, value] of Object.entries(saved)) {
-    if (value === undefined || value === null) continue;
-    out[key] = isPlainObject(value) && isPlainObject(defaults[key]) ? mergeContent(defaults[key], value) : value;
+  if (saved === undefined || saved === null) return defaults;
+  if (defaults === undefined) return saved;
+  if (isPlainObject(defaults)) {
+    if (!isPlainObject(saved)) return defaults;
+    const out = { ...defaults };
+    for (const [key, value] of Object.entries(saved)) {
+      out[key] = mergeContent(defaults[key], value);
+    }
+    return out;
   }
-  return out;
+  if (Array.isArray(defaults)) return Array.isArray(saved) ? saved : defaults;
+  if (typeof defaults === 'string') return typeof saved === 'string' || typeof saved === 'number' ? String(saved) : defaults;
+  return typeof saved === typeof defaults ? saved : defaults;
 }
 
 /**

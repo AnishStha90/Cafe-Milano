@@ -8,6 +8,7 @@ import GalleryPreview from '../components/sections/home/GalleryPreview.jsx';
 import BusinessEnquiry from '../components/sections/BusinessEnquiry.jsx';
 import FinalCta from '../components/sections/FinalCta.jsx';
 import Ticker from '../components/ui/Ticker.jsx';
+import SectionBoundary from '../components/ui/SectionBoundary.jsx';
 import { useContent } from '../content/ContentContext.jsx';
 import { siteUrl } from '../config/site.js';
 
@@ -25,17 +26,17 @@ export default function Home() {
           description: general.seoDescription,
         }}
       />
-      <Hero />
-      <Ticker items={tickers.first} />
-      <Introduction />
-      <CoffeeCollection />
-      <Ticker tone="sand" baseVelocity={1.8} items={tickers.second} />
-      <ExperienceTeaser />
-      <WhyChoose />
-      <Ticker tone="dark" baseVelocity={-1.6} items={tickers.third} />
-      <GalleryPreview />
-      <BusinessEnquiry id="home-business-enquiry" />
-      <FinalCta />
+      <SectionBoundary name="Hero"><Hero /></SectionBoundary>
+      <SectionBoundary name="Ticker"><Ticker items={tickers.first} /></SectionBoundary>
+      <SectionBoundary name="Introduction"><Introduction /></SectionBoundary>
+      <SectionBoundary name="CoffeeCollection"><CoffeeCollection /></SectionBoundary>
+      <SectionBoundary name="Ticker"><Ticker tone="sand" baseVelocity={1.8} items={tickers.second} /></SectionBoundary>
+      <SectionBoundary name="ExperienceTeaser"><ExperienceTeaser /></SectionBoundary>
+      <SectionBoundary name="WhyChoose"><WhyChoose /></SectionBoundary>
+      <SectionBoundary name="Ticker"><Ticker tone="dark" baseVelocity={-1.6} items={tickers.third} /></SectionBoundary>
+      <SectionBoundary name="GalleryPreview"><GalleryPreview /></SectionBoundary>
+      <SectionBoundary name="BusinessEnquiry"><BusinessEnquiry id="home-business-enquiry" /></SectionBoundary>
+      <SectionBoundary name="FinalCta"><FinalCta /></SectionBoundary>
     </>
   );
 }
