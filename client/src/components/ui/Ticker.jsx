@@ -1,34 +1,34 @@
-import { useRef } from 'react';
-import { motion, useAnimationFrame, useMotionValue, useScroll, useSpring, useTransform, useVelocity, wrap } from 'motion/react';
+import { motion, useAnimationFrame, useMotionValue, useTransform, wrap } from 'motion/react';
 import useReducedMotion from '../../hooks/useReducedMotion.js';
 import cn from '../../utils/cn.js';
 
+// Enough copies that the band stays full on wide screens even with short keyword lists.
+const COPIES = 6;
+// Converts baseVelocity to a comfortable pace relative to the (wide) track.
+const SPEED = 0.1;
+
 /**
- * Bold keyword band. Drifts gently and speeds up / reverses with scroll velocity.
+ * Bold keyword band that drifts at a steady pace in one direction and loops seamlessly.
+ * The track is sized to its content (w-max) and holds identical copies of the row, so moving it
+ * by exactly one copy (100 / COPIES %) lands on an identical frame: the loop has no visible jump.
  * Reduced motion: renders as a static line.
  */
 export default function Ticker({ items, baseVelocity = -2.2, className, tone = 'red' }) {
   const reduced = useReducedMotion();
   const baseX = useMotionValue(0);
-  const { scrollY } = useScroll();
-  const velocity = useSpring(useVelocity(scrollY), { damping: 50, stiffness: 400 });
-  const factor = useTransform(velocity, [0, 1000], [0, 5], { clamp: false });
-  const x = useTransform(baseX, (v) => `${wrap(-25, -50, v)}%`);
-  const direction = useRef(1);
+  const step = 100 / COPIES;
+  const x = useTransform(baseX, (v) => `${wrap(-step, 0, v)}%`);
 
   useAnimationFrame((_t, delta) => {
     if (reduced) return;
-    let move = direction.current * baseVelocity * (delta / 1000);
-    if (factor.get() < 0) direction.current = -1;
-    else if (factor.get() > 0) direction.current = 1;
-    move += direction.current * move * factor.get();
-    baseX.set(baseX.get() + move);
+    // Cap delta so a backgrounded tab doesn't make the band leap when it comes back.
+    baseX.set(baseX.get() + baseVelocity * SPEED * (Math.min(delta, 50) / 1000));
   });
 
   if (!items?.length) return null;
 
-  const row = (
-    <span className="flex shrink-0 items-center">
+  const row = (copy) => (
+    <span key={copy} className="flex shrink-0 items-center">
       {items.map((item, i) => (
         <span key={i} className="flex items-center">
           <span className={cn(i % 2 === 1 && 'italic-accent normal-case')}>{item}</span>
@@ -49,11 +49,11 @@ export default function Ticker({ items, baseVelocity = -2.2, className, tone = '
         className
       )}
     >
-      <motion.div style={{ x: reduced ? 0 : x }} className="flex font-display text-[2rem] font-medium uppercase leading-none tracking-tight md:text-[3.25rem]">
-        {row}
-        {row}
-        {row}
-        {row}
+      <motion.div
+        style={{ x: reduced ? 0 : x }}
+        className="flex w-max font-display text-[2rem] font-medium uppercase leading-none tracking-tight will-change-transform md:text-[3.25rem]"
+      >
+        {Array.from({ length: COPIES }, (_, i) => row(i))}
       </motion.div>
     </div>
   );
