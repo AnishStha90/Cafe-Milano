@@ -17,7 +17,9 @@ export default function useReveal(scopeRef, deps = []) {
     scopeRef,
     (root) => {
       const q = (sel) => Array.from(root.querySelectorAll(sel));
-      const trigger = (el, start = 'top 86%') => ({ trigger: el, start, once: true });
+      // Plays once and never reverses. (Not `once: true`: those triggers kill themselves while other
+      // triggers are still being set up, which crashed GSAP on some mobile layouts.)
+      const trigger = (el, start = 'top 86%') => ({ trigger: el, start, toggleActions: 'play none none none' });
       const delay = (el) => Number(el.dataset.delay || 0);
 
       q('[data-reveal="up"]').forEach((el) => {

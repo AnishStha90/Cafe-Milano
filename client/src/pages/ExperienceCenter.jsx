@@ -27,7 +27,7 @@ export default function ExperienceCenter() {
       duration: 1.4,
       stagger: 0.04,
       ease: 'expo.out',
-      scrollTrigger: { trigger: '[data-soon]', start: 'top 85%', once: true },
+      scrollTrigger: { trigger: '[data-soon]', start: 'top 85%', toggleActions: 'play none none none' },
     });
   });
 
