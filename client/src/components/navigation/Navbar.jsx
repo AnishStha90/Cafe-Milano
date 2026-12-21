@@ -14,7 +14,7 @@ const DARK_HERO_ROUTES = ['/', '/about', '/our-coffee', '/experience-center'];
 
 export default function Navbar() {
   const { pathname } = useLocation();
-  const { scrolled, hidden } = useScrolled(60);
+  const scrolled = useScrolled(60);
   const [open, setOpen] = useState(false);
   const overHero = DARK_HERO_ROUTES.includes(pathname) && !scrolled;
 
@@ -24,9 +24,8 @@ export default function Navbar() {
     <>
       <header
         className={cn(
-          'fixed inset-x-0 top-0 z-50 transition-[transform,background-color,box-shadow,color] duration-500 ease-[var(--ease-editorial)]',
-          overHero ? 'bg-transparent text-cream' : 'bg-cream/95 text-espresso shadow-[0_1px_0_rgb(38_24_17/0.08)] backdrop-blur-md',
-          hidden && !open ? '-translate-y-full' : 'translate-y-0'
+          'fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow,color] duration-500 ease-[var(--ease-editorial)]',
+          overHero ? 'bg-transparent text-cream' : 'bg-cream/95 text-espresso shadow-[0_1px_0_rgb(38_24_17/0.08)] backdrop-blur-md'
         )}
       >
         {overHero && <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-espresso/70 to-transparent" />}
