@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { Menu } from 'lucide-react';
 import { AnimatePresence } from 'motion/react';
+import ScrollProgress from '../../animations/ScrollProgress.jsx';
 import BrandLogoPopup from './BrandLogoPopup.jsx';
 import Button from '../ui/Button.jsx';
 import MobileMenu from './MobileMenu.jsx';
@@ -83,6 +84,7 @@ export default function Navbar() {
             </button>
           </div>
         </nav>
+        <ScrollProgress />
       </header>
       <AnimatePresence>{open && <MobileMenu onClose={() => setOpen(false)} />}</AnimatePresence>
     </>

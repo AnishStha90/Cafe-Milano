@@ -161,7 +161,7 @@ export const CONTENT_SCHEMA = [
           area('experience.description', 'Description'),
           link('experience.cta', 'Main button'),
           link('experience.secondaryCta', 'Second button'),
-          image('experience.image', 'Wide photo', S.wide, 'Opens from a framed window to full width as you scroll.'),
+          image('experience.image', 'Wide photo', S.wide, 'Opens to fill the screen as you scroll, with the text over it on computers.'),
           text('experience.imageLabel', 'Small label on the photo', 'Leave empty to hide it.'),
           text('experience.backgroundWord', 'Large outlined background text'),
         ],
@@ -187,7 +187,7 @@ export const CONTENT_SCHEMA = [
       },
       {
         title: 'Gallery preview',
-        description: 'Shows four published images from Gallery, choosing ones that are not already on the home page where possible.',
+        description: 'Shows six published images from Gallery, choosing ones that are not already on the home page where possible.',
         fields: [text('gallery.eyebrow', 'Small heading'), title('gallery.title'), link('gallery.cta', 'Button')],
       },
       finalCta('finalCta'),

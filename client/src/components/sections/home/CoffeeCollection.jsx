@@ -1,4 +1,6 @@
 import { useRef } from 'react';
+import { gsap, MOTION_OK } from '../../../animations/gsap.js';
+import useGsap from '../../../animations/useGsap.js';
 import useReveal from '../../../animations/useReveal.js';
 import useApiResource from '../../../hooks/useApiResource.js';
 import { getProducts } from '../../../services/contentService.js';
@@ -18,6 +20,17 @@ export default function CoffeeCollection() {
     fallbackProducts.filter((p) => p.featured)
   );
   useReveal(ref, [loading]);
+  // From tablet up the coffees rise into place at different speeds.
+  useGsap(
+    ref,
+    (root) => {
+      root.querySelectorAll('[data-rise]').forEach((el, i) => {
+        gsap.fromTo(el, { y: 90 + i * 90 }, { y: 0, ease: 'none', scrollTrigger: { trigger: el.parentElement, start: 'top bottom', end: 'top 35%', scrub: 0.6 } });
+      });
+    },
+    [loading],
+    `${MOTION_OK} and (min-width: 768px)`
+  );
   const { coffee } = useContent().home;
   const featured = products.slice(0, 3);
 
@@ -40,9 +53,11 @@ export default function CoffeeCollection() {
         <div className="mt-12 md:mt-20">
           <SwipeRow label="Featured coffees" dark className="md:grid-cols-3 md:gap-8 lg:gap-12" itemClassName={(i) => cn(i === 1 && 'md:mt-20', i === 2 && 'md:mt-10')}>
             {featured.map((product, i) => (
-              <Tilt key={product.id || product.slug}>
-                <ProductCard product={product} index={i} dark />
-              </Tilt>
+              <div key={product.id || product.slug} data-rise>
+                <Tilt>
+                  <ProductCard product={product} index={i} dark />
+                </Tilt>
+              </div>
             ))}
           </SwipeRow>
         </div>

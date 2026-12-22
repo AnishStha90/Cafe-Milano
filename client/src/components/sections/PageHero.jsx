@@ -22,6 +22,7 @@ export default function PageHero({ eyebrow, title, description, image, variant =
       .from(root.querySelectorAll('h1 .word-inner'), { yPercent: 115, duration: 1.2, stagger: 0.06 }, 0.3)
       .from('[data-ph-copy] > *', { y: 24, opacity: 0, duration: 1, stagger: 0.1 }, 0.7);
     if (dark) {
+      gsap.to('[data-ph-content]', { yPercent: -22, opacity: 0, ease: 'none', scrollTrigger: { trigger: root, start: '25% top', end: 'bottom top', scrub: true } });
       gsap.to('[data-ph-media]', { yPercent: 10, ease: 'none', scrollTrigger: { trigger: root, start: 'top top', end: 'bottom top', scrub: true } });
     }
   });
@@ -51,7 +52,7 @@ export default function PageHero({ eyebrow, title, description, image, variant =
         </>
       )}
 
-      <div className={cn('container-editorial relative', dark && 'pb-16 pt-32 md:pb-20')}>
+      <div data-ph-content className={cn('container-editorial relative', dark && 'pb-16 pt-32 md:pb-20')}>
         <div data-ph-eyebrow className="mb-7 flex flex-wrap items-center gap-4">
           <Eyebrow dark={dark}>{eyebrow}</Eyebrow>
           {badge}

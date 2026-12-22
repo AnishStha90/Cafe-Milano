@@ -8,6 +8,7 @@ import useGsap from './useGsap.js';
  *   data-reveal="mask"     image clip-path reveal with gentle scale settle
  *   data-reveal="stagger"  children fade + rise in sequence
  *   data-reveal="line"     horizontal rule draws in
+ *   data-reveal="fill"     words light up as you scroll through them (use <FillText>)
  *   data-parallax="0.12"   subtle vertical parallax (fraction of element height)
  *   data-delay="0.2"       optional delay (seconds)
  * Content stays fully visible when reduced motion is requested or JS animation is unavailable.
@@ -50,6 +51,14 @@ export default function useReveal(scopeRef, deps = []) {
 
       q('[data-reveal="line"]').forEach((el) => {
         gsap.from(el, { scaleX: 0, transformOrigin: 'left center', duration: 1.6, ease: 'expo.inOut', scrollTrigger: trigger(el) });
+      });
+
+      q('[data-reveal="fill"]').forEach((el) => {
+        gsap.fromTo(
+          el.querySelectorAll('[data-word]'),
+          { opacity: 0.2 },
+          { opacity: 1, ease: 'none', stagger: 0.4, scrollTrigger: { trigger: el, start: 'top 88%', end: 'bottom 55%', scrub: 0.4 } }
+        );
       });
 
       q('[data-parallax]').forEach((el) => {

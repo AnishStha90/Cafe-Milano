@@ -6,6 +6,7 @@ import SectionHeading, { Eyebrow } from '../components/ui/SectionHeading.jsx';
 import Img from '../components/ui/Img.jsx';
 import PlaceholderBadge from '../components/ui/PlaceholderBadge.jsx';
 import Divider from '../components/ui/Divider.jsx';
+import FillText from '../animations/FillText.jsx';
 import useReveal from '../animations/useReveal.js';
 import { useContent } from '../content/ContentContext.jsx';
 import { imageProps } from '../content/utils.js';
@@ -67,7 +68,7 @@ export default function About() {
             </div>
             <div className="lg:col-span-8">
               <SectionHeading id="philosophy-title" title={about.philosophy.title} dark size="display-lg" />
-              <p data-reveal="up" className="lead mt-10 max-w-2xl text-cream/75">{about.philosophy.text}</p>
+              <FillText className="mt-10 max-w-3xl font-display text-2xl leading-snug text-cream md:text-3xl">{about.philosophy.text}</FillText>
             </div>
           </div>
         </section>

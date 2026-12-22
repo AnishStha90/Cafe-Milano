@@ -1,5 +1,6 @@
 import { useRef } from 'react';
 import useReveal from '../../../animations/useReveal.js';
+import FillText from '../../../animations/FillText.jsx';
 import SectionHeading from '../../ui/SectionHeading.jsx';
 import Button from '../../ui/Button.jsx';
 import Img from '../../ui/Img.jsx';
@@ -33,7 +34,7 @@ export default function Introduction() {
         <div className="lg:col-span-5 lg:col-start-8">
           <span data-reveal="up" aria-hidden="true" className="mb-6 hidden font-display text-[5.5rem] italic leading-none text-milano-red lg:block lg:text-[7.5rem]">01</span>
           <SectionHeading id="intro-title" eyebrow={intro.eyebrow} title={intro.title} size="display-md" titleClassName="max-w-[16ch]" />
-          <p data-reveal="up" className="lead mt-8 text-espresso/85">{intro.lead}</p>
+          <FillText className="mt-8 font-display text-2xl leading-snug text-espresso md:text-[1.75rem]">{intro.lead}</FillText>
           <p data-reveal="up" className="body-copy mt-5 text-muted-strong">{intro.body}</p>
           <div data-reveal="up" className="mt-10 flex flex-wrap items-center gap-6">
             <Button to={intro.cta.to} variant="dark">{intro.cta.label}</Button>

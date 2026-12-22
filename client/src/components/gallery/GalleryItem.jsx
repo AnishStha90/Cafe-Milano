@@ -5,7 +5,7 @@ import { titleCase } from '../../utils/format.js';
 
 const ASPECTS = { portrait: 'aspect-[4/5]', landscape: 'aspect-[4/3]', square: 'aspect-square' };
 
-export default function GalleryItem({ item, onOpen, className, sizes = '(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw' }) {
+export default function GalleryItem({ item, onOpen, className, aspectClassName, sizes = '(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw' }) {
   const Tag = onOpen ? 'button' : 'div';
   return (
     <figure className={cn('group relative mb-5 break-inside-avoid md:mb-6', className)}>
@@ -13,7 +13,7 @@ export default function GalleryItem({ item, onOpen, className, sizes = '(min-wid
         {...(onOpen ? { type: 'button', onClick: onOpen, 'aria-label': `Open image: ${item.title}` } : {})}
         className="media-frame block w-full text-left"
       >
-        <div className={ASPECTS[item.aspect] || ASPECTS.portrait}>
+        <div data-photo className={aspectClassName || ASPECTS[item.aspect] || ASPECTS.portrait}>
           <Img
             src={item.image}
             alt={item.alt}

@@ -10,11 +10,12 @@ export function Eyebrow({ children, className, dark = false, as: Tag = 'p' }) {
   );
 }
 
-export default function SectionHeading({ id, eyebrow, title, as = 'h2', size = 'display-lg', dark = false, className, titleClassName, align = 'left', children }) {
+/** `reveal={false}` when a parent scene animates the heading itself. */
+export default function SectionHeading({ id, eyebrow, title, as = 'h2', size = 'display-lg', dark = false, className, titleClassName, align = 'left', reveal = true, children }) {
   return (
     <div className={cn(align === 'center' && 'mx-auto text-center', className)}>
       {eyebrow && (
-        <div data-reveal="up" className={cn('mb-6', align === 'center' && 'flex justify-center')}>
+        <div data-reveal={reveal ? 'up' : undefined} className={cn('mb-6', align === 'center' && 'flex justify-center')}>
           <Eyebrow dark={dark}>{eyebrow}</Eyebrow>
         </div>
       )}
@@ -22,7 +23,7 @@ export default function SectionHeading({ id, eyebrow, title, as = 'h2', size = '
         as={as}
         id={id}
         parts={title}
-        data-reveal="words"
+        data-reveal={reveal ? 'words' : undefined}
         className={cn(size, dark ? 'text-cream' : 'text-espresso', titleClassName)}
         accentClassName={cn('italic-accent', dark ? 'text-sand' : 'text-milano-red')}
       />

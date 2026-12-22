@@ -1,4 +1,6 @@
 import { useRef } from 'react';
+import { gsap } from '../../animations/gsap.js';
+import useGsap from '../../animations/useGsap.js';
 import useReveal from '../../animations/useReveal.js';
 import SplitWords from '../../animations/SplitWords.jsx';
 import Button from '../ui/Button.jsx';
@@ -13,6 +15,10 @@ export default function FinalCta({ content: override }) {
   const content = override || home.finalCta;
   const image = imageProps(content.image);
   useReveal(ref);
+  // The headline grows into place as the banner scrolls in.
+  useGsap(ref, (root) => {
+    gsap.fromTo('[data-cta-grow]', { scale: 0.82 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: root, start: 'top bottom', end: 'center 55%', scrub: 0.6 } });
+  });
 
   return (
     <section ref={ref} aria-labelledby="final-cta-title" className="grain relative isolate overflow-hidden bg-espresso py-28 text-cream md:py-40">
@@ -29,14 +35,16 @@ export default function FinalCta({ content: override }) {
           {content.description}
           <span aria-hidden="true" className="h-px w-8 bg-milano-red" />
         </p>
-        <SplitWords
-          id="final-cta-title"
-          parts={content.title}
-          data-reveal="words"
-          lineBreakAfterFirst
-          className="mx-auto max-w-6xl font-display font-medium leading-[0.95] tracking-[-0.03em] text-cream text-[clamp(2.6rem,1rem+5.5vw,7.5rem)]"
-          accentClassName="italic-accent text-milano-red"
-        />
+        <div data-cta-grow>
+          <SplitWords
+            id="final-cta-title"
+            parts={content.title}
+            data-reveal="words"
+            lineBreakAfterFirst
+            className="mx-auto max-w-6xl font-display font-medium leading-[0.95] tracking-[-0.03em] text-cream text-[clamp(2.6rem,1rem+5.5vw,7.5rem)]"
+            accentClassName="italic-accent text-milano-red"
+          />
+        </div>
         <div data-reveal="up" className="mt-12 flex flex-col justify-center gap-3 sm:flex-row">
           <Button to={content.primary.to}>{content.primary.label}</Button>
           <Button to={content.secondary.to} variant="outline-light">{content.secondary.label}</Button>
