@@ -7,7 +7,6 @@ import Img from '../components/ui/Img.jsx';
 import Button from '../components/ui/Button.jsx';
 import SplitWords from '../animations/SplitWords.jsx';
 import PlaceholderBadge from '../components/ui/PlaceholderBadge.jsx';
-import FloatingBeans from '../components/ui/FloatingBeans.jsx';
 import LaunchNotifyForm from '../components/forms/LaunchNotifyForm.jsx';
 import useReveal from '../animations/useReveal.js';
 import { gsap } from '../animations/gsap.js';
@@ -80,7 +79,6 @@ export default function ExperienceCenter() {
 
         {/* Concept */}
         <section aria-labelledby="concept-title" className="section-pad relative overflow-hidden bg-cream">
-          <FloatingBeans preset="sparse" />
           <div className="container-editorial grid gap-16 lg:grid-cols-12 lg:gap-10">
             <div className="lg:col-span-5">
               <SectionHeading id="concept-title" eyebrow={concept.eyebrow} title={concept.title} size="display-md" />

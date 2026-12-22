@@ -6,6 +6,11 @@ export const GALLERY_CATEGORIES = ['coffee', 'products', 'brewing', 'experience-
 
 export const ROAST_LEVELS = ['light', 'medium-light', 'medium', 'medium-dark', 'dark', 'to-be-confirmed'];
 
+export const BREW_METHODS = ['espresso', 'milk', 'filter', 'french-press'];
+
+// Each is scored 1 (low) to 5 (high), or null when not known yet.
+export const FLAVOUR_KEYS = ['body', 'sweetness', 'acidity', 'bitterness'];
+
 export const EXPERIENCE_INTERESTS = ['tasting', 'brewing', 'education', 'equipment', 'community'];
 
 export const ADMIN_ROLES = ['admin', 'editor'];

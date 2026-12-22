@@ -5,7 +5,7 @@ import CoffeeCollection from '../components/sections/home/CoffeeCollection.jsx';
 import ExperienceTeaser from '../components/sections/home/ExperienceTeaser.jsx';
 import WhyChoose from '../components/sections/home/WhyChoose.jsx';
 import GalleryPreview from '../components/sections/home/GalleryPreview.jsx';
-import BusinessEnquiry from '../components/sections/BusinessEnquiry.jsx';
+import BusinessTeaser from '../components/sections/home/BusinessTeaser.jsx';
 import FinalCta from '../components/sections/FinalCta.jsx';
 import Ticker from '../components/ui/Ticker.jsx';
 import SectionBoundary from '../components/ui/SectionBoundary.jsx';
@@ -30,12 +30,10 @@ export default function Home() {
       <SectionBoundary name="Ticker"><Ticker items={tickers.first} /></SectionBoundary>
       <SectionBoundary name="Introduction"><Introduction /></SectionBoundary>
       <SectionBoundary name="CoffeeCollection"><CoffeeCollection /></SectionBoundary>
-      <SectionBoundary name="Ticker"><Ticker tone="sand" baseVelocity={1.8} items={tickers.second} /></SectionBoundary>
       <SectionBoundary name="ExperienceTeaser"><ExperienceTeaser /></SectionBoundary>
       <SectionBoundary name="WhyChoose"><WhyChoose /></SectionBoundary>
-      <SectionBoundary name="Ticker"><Ticker tone="dark" baseVelocity={-1.6} items={tickers.third} /></SectionBoundary>
       <SectionBoundary name="GalleryPreview"><GalleryPreview /></SectionBoundary>
-      <SectionBoundary name="BusinessEnquiry"><BusinessEnquiry id="home-business-enquiry" /></SectionBoundary>
+      <SectionBoundary name="BusinessTeaser"><BusinessTeaser /></SectionBoundary>
       <SectionBoundary name="FinalCta"><FinalCta /></SectionBoundary>
     </>
   );

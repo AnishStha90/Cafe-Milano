@@ -27,6 +27,10 @@ export const images = {
   pourOver: img('photo-1510591509098-f4fdc6d0ff04', 'A cup of coffee on a dark stone surface'),
   cups: img('photo-1495474472287-4d71bcdd2085', 'Friends sharing cups of coffee'),
   overhead: img('photo-1509042239860-f550ce710b93', 'Cups of coffee with latte art on a café table'),
+  beanSack: img('photo-1524350876685-274059332603', 'Burlap sack filled with dark roasted coffee beans'),
+  steamingCup: img('photo-1518057111178-44a106bad636', 'Hand holding a steaming cup of coffee outdoors'),
+  tastingTable: img('photo-1498804103079-a6351b050096', 'Cups of coffee, from black to milky, in a circle on a wooden table'),
+  gardenLattes: img('photo-1507133750040-4a8f57021571', 'Two cups of latte art on a wooden table among green leaves'),
   interior: img('photo-1554118811-1e0d58224f24', 'Bright, modern coffee space with seating — conceptual reference', { conceptual: true }),
   interior2: img('photo-1501339847302-ac426a4a7cbb', 'Warm coffee bar interior with pendant lights — conceptual reference', { conceptual: true }),
 };

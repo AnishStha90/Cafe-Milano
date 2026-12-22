@@ -11,7 +11,9 @@ import { Eyebrow } from '../components/ui/SectionHeading.jsx';
 import useReveal from '../animations/useReveal.js';
 import useApiResource from '../hooks/useApiResource.js';
 import { getProduct, getProducts } from '../services/contentService.js';
-import { fallbackProducts, roastLabels } from '../data/fallbackContent.js';
+import { fallbackProducts } from '../data/fallbackContent.js';
+import { BREW_METHODS, flavourScales, roastLabels } from '../utils/coffee.js';
+import FlavourScales from '../components/coffee/FlavourScales.jsx';
 import { useContent } from '../content/ContentContext.jsx';
 import SplitWords from '../animations/SplitWords.jsx';
 import NotFound from './NotFound.jsx';
@@ -30,11 +32,13 @@ export default function CoffeeDetail() {
   if (!product || (error?.status === 404 && !fallback)) return <NotFound />;
 
   const related = all.filter((p) => p.slug !== product.slug).slice(0, 3);
+  const bestFor = BREW_METHODS.filter((b) => product.brewMethods?.includes(b.value)).map((b) => b.label);
   const spec = [
     { label: 'Origin', value: product.origin },
     { label: 'Coffee type', value: product.coffeeType },
     { label: 'Roast level', value: roastLabels[product.roastLevel] || product.roastLevel },
     { label: 'Format', value: product.format || 'To be confirmed' },
+    ...(bestFor.length ? [{ label: 'Best for', value: bestFor.join(', ') }] : []),
   ];
 
   return (
@@ -83,6 +87,13 @@ export default function CoffeeDetail() {
             </dl>
 
             {product.description && <p data-reveal="up" className="body-copy mt-10 text-muted-strong">{product.description}</p>}
+
+            {flavourScales(product).length > 0 && (
+              <div data-reveal="up" className="mt-10">
+                <h2 className="eyebrow text-[0.62rem] text-coffee-brown">{t.flavourHeading}</h2>
+                <FlavourScales product={product} className="mt-5" />
+              </div>
+            )}
 
             {product.tastingNotes?.length > 0 && (
               <div data-reveal="up" className="mt-10">

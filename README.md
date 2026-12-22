@@ -1,6 +1,6 @@
 # Cafe Milano — 100% Nepalese Coffee
 
-The official website for **Cafe Milano**, a coffee importer in Nepal preparing the Cafe Milano Coffee Experience Center. A full MERN application:
+The official website for **Cafe Milano**, a 100% Nepalese coffee brand preparing the Cafe Milano Coffee Experience Center. A full MERN application:
 
 - **client/** — React 19 + Vite, JavaScript, Tailwind CSS v4, React Router, GSAP + ScrollTrigger, Motion, Lenis, Lucide, Axios
 - **server/** — Node.js + Express REST API, MongoDB + Mongoose

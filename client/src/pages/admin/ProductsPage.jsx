@@ -5,21 +5,24 @@ import { useAuth } from '../../context/AuthContext.jsx';
 import { AButton, AField, Card, Drawer, Notice, PageTitle, Spinner, StatusPill, inputClass } from '../../components/admin/ui.jsx';
 import ImageInput from '../../components/admin/ImageInput.jsx';
 import { IMAGE_SIZES } from '../../content/imageSizes.js';
-import { roastLabels } from '../../data/fallbackContent.js';
+import { BREW_METHODS, FLAVOURS, roastLabels } from '../../utils/coffee.js';
 
 const empty = {
   name: '', slug: '', origin: '', coffeeType: '', roastLevel: 'to-be-confirmed', shortDescription: '', description: '',
-  tastingNotes: '', format: '', imageUrl: '', imageAlt: '', isPlaceholder: false, featured: false, published: true, order: 0,
+  tastingNotes: '', flavour: {}, brewMethods: [], format: '', imageUrl: '', imageAlt: '', isPlaceholder: false, featured: false, published: true, order: 0,
 };
 
 const toForm = (p) => ({
-  ...empty, ...p, tastingNotes: (p.tastingNotes || []).join(', '), imageUrl: p.image?.url || '', imageAlt: p.image?.alt || '',
+  ...empty, ...p, tastingNotes: (p.tastingNotes || []).join(', '),
+  flavour: p.flavour || {}, brewMethods: p.brewMethods || [], imageUrl: p.image?.url || '', imageAlt: p.image?.alt || '',
 });
 
 const toPayload = (f) => ({
   name: f.name, slug: f.slug || undefined, origin: f.origin, coffeeType: f.coffeeType, roastLevel: f.roastLevel,
   shortDescription: f.shortDescription, description: f.description, format: f.format,
   tastingNotes: f.tastingNotes.split(',').map((t) => t.trim()).filter(Boolean).slice(0, 8),
+  flavour: Object.fromEntries(FLAVOURS.map(({ key }) => [key, Number(f.flavour[key]) || null])),
+  brewMethods: f.brewMethods,
   image: { url: f.imageUrl || undefined, alt: f.imageAlt },
   isPlaceholder: f.isPlaceholder, featured: f.featured, published: f.published, order: Number(f.order) || 0,
 });
@@ -36,6 +39,10 @@ export default function ProductsPage() {
   useEffect(() => { load(); }, []);
 
   const set = (k) => (e) => setEditing((f) => ({ ...f, [k]: e?.target ? (e.target.type === 'checkbox' ? e.target.checked : e.target.value) : e }));
+
+  const setFlavour = (key) => (e) => setEditing((f) => ({ ...f, flavour: { ...f.flavour, [key]: e.target.value } }));
+  const toggleBrew = (value) => () =>
+    setEditing((f) => ({ ...f, brewMethods: f.brewMethods.includes(value) ? f.brewMethods.filter((b) => b !== value) : [...f.brewMethods, value] }));
 
   const save = async () => {
     setSaving(true);
@@ -116,6 +123,29 @@ export default function ProductsPage() {
             <AField label="Short description" error={errors.shortDescription}><textarea rows={2} className={inputClass} value={editing.shortDescription} onChange={set('shortDescription')} maxLength={300} /></AField>
             <AField label="Full description" error={errors.description}><textarea rows={5} className={inputClass} value={editing.description} onChange={set('description')} maxLength={4000} /></AField>
             <AField label="Tasting notes" hint="Comma separated, up to 8." error={errors.tastingNotes}><input className={inputClass} value={editing.tastingNotes} onChange={set('tastingNotes')} /></AField>
+            <fieldset>
+              <legend className="mb-1.5 text-xs font-semibold uppercase tracking-wider text-muted-strong">Flavour profile</legend>
+              <p className="mb-3 text-xs text-muted">From 1 (low) to 5 (high). Leave as “Not set” to hide a scale on the site.</p>
+              <div className="grid gap-4 sm:grid-cols-2">
+                {FLAVOURS.map(({ key, label }) => (
+                  <AField key={key} label={label} error={errors[`flavour.${key}`]}>
+                    <select className={inputClass} value={editing.flavour[key] ?? ''} onChange={setFlavour(key)}>
+                      <option value="">Not set</option>
+                      {[1, 2, 3, 4, 5].map((n) => <option key={n} value={n}>{n}</option>)}
+                    </select>
+                  </AField>
+                ))}
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend className="mb-1.5 text-xs font-semibold uppercase tracking-wider text-muted-strong">Best for</legend>
+              <p className="mb-3 text-xs text-muted">Used by the filters and the coffee finder on the Our Coffee page.</p>
+              <div className="flex flex-wrap gap-x-6 gap-y-3 text-sm">
+                {BREW_METHODS.map(({ value, label }) => (
+                  <label key={value} className="flex items-center gap-2"><input type="checkbox" checked={editing.brewMethods.includes(value)} onChange={toggleBrew(value)} /> {label}</label>
+                ))}
+              </div>
+            </fieldset>
             <AField label="Image" error={errors['image.url']}><ImageInput value={editing.imageUrl} onChange={set('imageUrl')} size={IMAGE_SIZES.product} /></AField>
             <AField label="Image alt text" error={errors['image.alt']}><input className={inputClass} value={editing.imageAlt} onChange={set('imageAlt')} /></AField>
             <AField label="Display order"><input type="number" min="0" className={inputClass} value={editing.order} onChange={set('order')} /></AField>

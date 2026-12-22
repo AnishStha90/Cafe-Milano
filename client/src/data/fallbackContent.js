@@ -8,7 +8,6 @@ import { images } from './images.js';
 
 const sample = {
   origin: 'Origin to be confirmed',
-  roastLevel: 'to-be-confirmed',
   format: 'Pack size to be confirmed',
   isPlaceholder: true,
   published: true,
@@ -25,6 +24,9 @@ export const fallbackProducts = [
     description:
       'This is placeholder content for layout purposes. Replace with the verified product name, origin, processing method, roast profile and tasting notes supplied by Cafe Milano.',
     tastingNotes: ['Tasting note', 'Tasting note', 'Tasting note'],
+    roastLevel: 'medium-dark',
+    flavour: { body: 5, sweetness: 3, acidity: 2, bitterness: 4 },
+    brewMethods: ['espresso', 'milk'],
     image: { url: images.heroBeans.src, alt: 'Freshly roasted coffee beans (sample product image)' },
     featured: true,
   },
@@ -38,6 +40,9 @@ export const fallbackProducts = [
     description:
       'This is placeholder content for layout purposes. Replace with the verified product name, origin, processing method, roast profile and tasting notes supplied by Cafe Milano.',
     tastingNotes: ['Tasting note', 'Tasting note'],
+    roastLevel: 'light',
+    flavour: { body: 2, sweetness: 4, acidity: 5, bitterness: 1 },
+    brewMethods: ['filter', 'french-press'],
     image: { url: images.cupAndBeans.src, alt: 'Espresso preparation with coffee beans (sample product image)' },
     featured: true,
   },
@@ -51,6 +56,9 @@ export const fallbackProducts = [
     description:
       'This is placeholder content for layout purposes. Replace with the verified product name, origin, grind size, roast profile and tasting notes supplied by Cafe Milano.',
     tastingNotes: ['Tasting note', 'Tasting note'],
+    roastLevel: 'medium',
+    flavour: { body: 3, sweetness: 4, acidity: 3, bitterness: 2 },
+    brewMethods: ['filter', 'french-press'],
     image: { url: images.blackCup.src, alt: 'Brewed coffee with crema (sample product image)' },
     featured: true,
   },
@@ -64,6 +72,9 @@ export const fallbackProducts = [
     description: 'This is placeholder content for layout purposes. Replace with verified details of Cafe Milano wholesale and hospitality products.',
     tastingNotes: ['Tasting note', 'Tasting note'],
     format: 'Wholesale pack size to be confirmed',
+    roastLevel: 'dark',
+    flavour: { body: 5, sweetness: 2, acidity: 1, bitterness: 5 },
+    brewMethods: ['espresso', 'milk'],
     image: { url: images.beansCup.src, alt: 'Portafilters with ground coffee and beans (sample product image)' },
     featured: false,
   },
@@ -95,12 +106,3 @@ export const galleryCategories = [
   { value: 'experience-center', label: 'Experience Center' },
   { value: 'brand', label: 'Brand' },
 ];
-
-export const roastLabels = {
-  light: 'Light',
-  'medium-light': 'Medium-light',
-  medium: 'Medium',
-  'medium-dark': 'Medium-dark',
-  dark: 'Dark',
-  'to-be-confirmed': 'To be confirmed',
-};

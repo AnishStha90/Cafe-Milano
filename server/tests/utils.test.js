@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { correctText } from '../data/textCorrections.js';
 import { sanitizeValue } from '../middleware/sanitize.js';
 import { toCSV } from '../utils/csv.js';
 import { escapeRegex, getPagination } from '../utils/pagination.js';
@@ -22,4 +23,9 @@ test('pagination clamps values and escapeRegex escapes specials', () => {
 
 test('slugify', () => {
   assert.equal(slugify('Café Milano — Espresso Blend!'), 'cafe-milano-espresso-blend');
+});
+
+test('correctText replaces only exact matches of the old wording, at any depth', () => {
+  const saved = { hero: { sideText: 'Coffee Importer · Nepal', n: 1 }, list: ['Our own Coffee Importer · Nepal text', null] };
+  assert.deepEqual(correctText(saved), { hero: { sideText: '100% Nepalese Coffee', n: 1 }, list: ['Our own Coffee Importer · Nepal text', null] });
 });

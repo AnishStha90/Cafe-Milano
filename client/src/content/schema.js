@@ -123,11 +123,9 @@ export const CONTENT_SCHEMA = [
         ],
       },
       {
-        title: 'Moving text bands',
+        title: 'Moving text band',
         fields: [
           list('tickers.first', 'Red band (after the hero)'),
-          list('tickers.second', 'Sand band (before the Experience Center)'),
-          list('tickers.third', 'Dark band (before the gallery)'),
         ],
       },
       {
@@ -141,7 +139,6 @@ export const CONTENT_SCHEMA = [
           image('intro.imageMain', 'Large photo', S.portrait),
           image('intro.imageSmall', 'Small overlapping photo', S.square),
           text('intro.sideText', 'Vertical side text'),
-          text('intro.backgroundWord', 'Large faded background text'),
         ],
       },
       {
@@ -152,7 +149,7 @@ export const CONTENT_SCHEMA = [
           title('coffee.title'),
           area('coffee.description', 'Description'),
           link('coffee.cta', 'Button'),
-          text('coffee.backgroundWord', 'Large outlined background text'),
+          link('coffee.finderCta', 'Coffee finder button'),
         ],
       },
       {
@@ -190,7 +187,7 @@ export const CONTENT_SCHEMA = [
       },
       {
         title: 'Gallery preview',
-        description: 'Shows the first seven published images from Gallery.',
+        description: 'Shows four published images from Gallery, choosing ones that are not already on the home page where possible.',
         fields: [text('gallery.eyebrow', 'Small heading'), title('gallery.title'), link('gallery.cta', 'Button')],
       },
       finalCta('finalCta'),
@@ -199,7 +196,7 @@ export const CONTENT_SCHEMA = [
   {
     key: 'business',
     title: 'Business enquiry block',
-    description: 'The wholesale & business section shown on the Home and Contact pages.',
+    description: 'The wholesale & business section shown on the Contact page, with a short version on the Home page.',
     page: '/contact#business-enquiry',
     help: 'editing-pages',
     groups: [
@@ -209,6 +206,7 @@ export const CONTENT_SCHEMA = [
           text('eyebrow', 'Small heading'),
           title('title'),
           area('description', 'Description'),
+          link('homeCta', 'Button on the Home page'),
           text('formEyebrow', 'Small heading above the form'),
           text('formTitle', 'Form title'),
           text('emailPrompt', 'Text before the business email', 'Only shown when a business email is set in Contact details.'),
@@ -286,7 +284,20 @@ export const CONTENT_SCHEMA = [
           { path: 'approach.pillars', label: 'Points', type: 'repeater', itemLabel: 'Point', fields: [text('title', 'Title'), area('text', 'Text')] },
         ],
       },
-      { title: 'Product list', fields: [text('collectionHeading', 'List heading'), area('sampleNote', 'Note shown while sample products exist')] },
+      {
+        title: 'Coffee finder',
+        description: 'The three-question quiz. The answers are fixed because they are matched to each product’s roast, flavour and brew methods.',
+        fields: [
+          text('finder.eyebrow', 'Small heading'),
+          title('finder.title'),
+          area('finder.description', 'Description'),
+          text('finder.brewQuestion', 'Question 1 (brewing)'),
+          text('finder.strengthQuestion', 'Question 2 (strength)'),
+          text('finder.tasteQuestion', 'Question 3 (taste)'),
+          text('finder.resultHeading', 'Heading above the suggestion'),
+        ],
+      },
+      { title: 'Product list', fields: [text('collectionHeading', 'List heading'), text('noMatches', 'Text when no coffee matches the filters'), area('sampleNote', 'Note shown while sample products exist')] },
       {
         title: 'Single product page',
         fields: [
@@ -295,6 +306,7 @@ export const CONTENT_SCHEMA = [
           link('detail.enquireCta', 'Enquire button'),
           text('detail.backCta', 'Back button'),
           text('detail.tastingNotesHeading', 'Tasting notes heading'),
+          text('detail.flavourHeading', 'Flavour profile heading'),
           title('detail.relatedHeading', 'Related products heading'),
         ],
       },

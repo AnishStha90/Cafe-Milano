@@ -3,9 +3,9 @@ import Seo from '../components/ui/Seo.jsx';
 import PageHero from '../components/sections/PageHero.jsx';
 import FinalCta from '../components/sections/FinalCta.jsx';
 import SectionHeading from '../components/ui/SectionHeading.jsx';
-import ProductFeature from '../components/coffee/ProductFeature.jsx';
+import CoffeeExplorer from '../components/coffee/CoffeeExplorer.jsx';
+import CoffeeFinder from '../components/coffee/CoffeeFinder.jsx';
 import PlaceholderBadge from '../components/ui/PlaceholderBadge.jsx';
-import Divider from '../components/ui/Divider.jsx';
 import useReveal from '../animations/useReveal.js';
 import useApiResource from '../hooks/useApiResource.js';
 import { getProducts } from '../services/contentService.js';
@@ -32,7 +32,7 @@ export default function OurCoffee() {
       />
 
       <div ref={ref}>
-        <section aria-labelledby="coffee-intro-title" className="bg-cream pb-10 pt-20 md:pt-28">
+        <section aria-labelledby="coffee-intro-title" className="bg-cream pt-16 md:pt-24">
           <div className="container-editorial grid gap-12 lg:grid-cols-12">
             <SectionHeading
               id="coffee-intro-title"
@@ -52,11 +52,9 @@ export default function OurCoffee() {
           </div>
         </section>
 
-        <Divider className="my-12 md:my-16" />
-
-        <section id="collection" aria-labelledby="collection-list-title" className="scroll-mt-24 bg-cream pb-24 md:pb-36">
+        <section id="collection" aria-labelledby="collection-list-title" className="scroll-mt-24 bg-cream py-16 md:py-24">
           <div className="container-editorial">
-            <div className="mb-16 flex flex-col gap-4 md:mb-24 md:flex-row md:items-end md:justify-between">
+            <div className="mb-10 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
               <h2 id="collection-list-title" data-reveal="up" className="display-sm text-espresso">
                 {page.collectionHeading} <span className="italic-accent text-coffee-brown">({products.length})</span>
               </h2>
@@ -67,13 +65,11 @@ export default function OurCoffee() {
                 </p>
               )}
             </div>
-            <div className="space-y-24 md:space-y-36">
-              {products.map((product, i) => (
-                <ProductFeature key={product.id || product.slug} product={product} index={i} />
-              ))}
-            </div>
+            <CoffeeExplorer products={products} noMatches={page.noMatches} />
           </div>
         </section>
+
+        <CoffeeFinder products={products} content={page.finder} />
       </div>
 
       <FinalCta content={page.finalCta} />
