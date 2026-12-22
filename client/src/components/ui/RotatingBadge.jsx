@@ -3,12 +3,26 @@ import { gsap } from '../../animations/gsap.js';
 import useGsap from '../../animations/useGsap.js';
 import cn from '../../utils/cn.js';
 
+const RING = 2 * Math.PI * 78 - 1; // length of the text path below, just short of closing
+const FITS = 38; // characters that fill the ring at the normal size
+
+/**
+ * Whole copies of the text that fill the ring exactly once: short texts repeat, long ones shrink.
+ * Always ends in a separator so the end and the start never run together ("100100%").
+ */
+function fitToRing(text) {
+  const phrase = `${text.replace(/[\s·]+$/, '').trim()}\u00A0·\u00A0`;
+  const ring = phrase.repeat(Math.max(1, Math.round(FITS / phrase.length)));
+  return { ring, fontSize: Math.min(15, (15 * FITS) / ring.length) };
+}
+
 /**
  * Circular brand seal: "100% Nepalese Coffee · Cafe Milano" set on a ring around a coffee bean.
  * Rotates slowly, and faster with scroll. Static for reduced-motion users.
  */
 export default function RotatingBadge({ className, text = '100% Nepalese Coffee · Cafe Milano · ', to = '#introduction' }) {
   const ref = useRef(null);
+  const { ring, fontSize } = fitToRing(text);
 
   useGsap(ref, (root) => {
     const ring = root.querySelector('[data-ring]');
@@ -28,8 +42,8 @@ export default function RotatingBadge({ className, text = '100% Nepalese Coffee 
         <defs>
           <path id="badge-circle" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0" />
         </defs>
-        <text className="fill-cream font-ui text-[15px] font-bold uppercase" style={{ letterSpacing: '0.28em' }}>
-          <textPath href="#badge-circle">{text}{text}</textPath>
+        <text className="fill-cream font-ui font-bold uppercase" style={{ fontSize }} textLength={RING} lengthAdjust="spacing">
+          <textPath href="#badge-circle" textLength={RING} lengthAdjust="spacing">{ring}</textPath>
         </text>
       </svg>
       <span className="absolute inset-[27%] grid place-items-center rounded-full bg-milano-red text-white shadow-[0_10px_40px_-10px_rgb(231_25_23/0.8)] transition-transform duration-700 ease-[var(--ease-editorial)] group-hover:scale-110">

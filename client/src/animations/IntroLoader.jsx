@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { gsap } from './gsap.js';
 import { officialLogo } from '../config/site.js';
 import { useContent } from '../content/ContentContext.jsx';
+import { isPreview } from '../content/preview.js';
 import { resolveMediaUrl } from '../utils/format.js';
 
 const KEY = 'cm-intro-seen';
@@ -9,7 +10,7 @@ const DURATION = 1.5; // seconds the curtain stays before lifting
 
 /** True when the intro curtain plays on this page load (first visit of the session, motion allowed). */
 function shouldPlay() {
-  if (typeof window === 'undefined') return false;
+  if (typeof window === 'undefined' || isPreview) return false;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
   try {
     return !sessionStorage.getItem(KEY);

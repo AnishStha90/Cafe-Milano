@@ -3,6 +3,7 @@
  *   ADMIN_NAME, ADMIN_EMAIL, ADMIN_PASSWORD
  * Usage: npm run create-admin
  */
+import { pathToFileURL } from 'node:url';
 import env from '../config/env.js';
 import { connectDB, disconnectDB } from '../config/db.js';
 import { Admin } from '../models/index.js';
@@ -30,7 +31,8 @@ export async function ensureAdmin() {
   return admin;
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+// pathToFileURL keeps this check correct on Windows, where paths look like C:\folder\file.
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   connectDB()
     .then(ensureAdmin)
     .catch((err) => {

@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { Menu } from 'lucide-react';
 import { AnimatePresence } from 'motion/react';
-import Logo from '../ui/Logo.jsx';
+import BrandLogoPopup from './BrandLogoPopup.jsx';
 import Button from '../ui/Button.jsx';
 import MobileMenu from './MobileMenu.jsx';
 import useScrolled from '../../hooks/useScrolled.js';
@@ -34,7 +34,7 @@ export default function Navbar() {
       >
         {overHero && <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-espresso/70 to-transparent" />}
         <nav aria-label="Main" className="container-editorial flex h-20 items-center justify-between gap-6 lg:h-24">
-          <Logo priority className={cn('shrink-0 transition-[width] duration-500', scrolled ? 'w-[132px] lg:w-[150px]' : 'w-[148px] lg:w-[178px]')} />
+          <BrandLogoPopup className={cn('shrink-0 transition-[width] duration-500', scrolled ? 'w-[132px] lg:w-[150px]' : 'w-[148px] lg:w-[178px]')} />
 
           <ul className="hidden items-center gap-1 xl:flex">
             {navigation.map((item, idx) => (

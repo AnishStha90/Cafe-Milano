@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { NavLink, Outlet, Link } from 'react-router-dom';
+import { NavLink, Outlet, Link, useMatch } from 'react-router-dom';
 import { Bell, Building2, FileText, HelpCircle, Image, Inbox, LayoutDashboard, LogOut, Mail, Menu, Package, UserCog, X, ExternalLink } from 'lucide-react';
 import Logo from '../components/ui/Logo.jsx';
 import Seo from '../components/ui/Seo.jsx';
@@ -26,6 +26,7 @@ const NAV = [
 export default function AdminLayout() {
   const { admin, logout } = useAuth();
   const [open, setOpen] = useState(false);
+  const wide = useMatch('/admin/content/:section'); // the editor needs room for its live preview
 
   const nav = (
     <nav aria-label="Admin" className="flex flex-1 flex-col gap-1 px-3 py-6">
@@ -79,7 +80,7 @@ export default function AdminLayout() {
           <button type="button" onClick={() => setOpen(true)} className="grid h-10 w-10 place-items-center" aria-label="Open menu"><Menu className="h-5 w-5" /></button>
           <span className="font-display text-lg">Cafe Milano Admin</span>
         </header>
-        <main className="mx-auto max-w-7xl px-5 py-8 lg:px-10 lg:py-12">
+        <main className={cn('mx-auto px-5 py-8 lg:px-10 lg:py-12', wide ? 'max-w-[1760px]' : 'max-w-7xl')}>
           <Outlet />
         </main>
       </div>

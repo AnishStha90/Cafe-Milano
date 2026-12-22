@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { isPreview } from '../content/preview.js';
 
 const QUERY = '(prefers-reduced-motion: reduce)';
 
@@ -10,5 +11,5 @@ export default function useReducedMotion() {
     mq.addEventListener('change', onChange);
     return () => mq.removeEventListener('change', onChange);
   }, []);
-  return reduced;
+  return reduced || isPreview; // the admin preview shows the finished page, without entrances
 }

@@ -21,7 +21,7 @@ function checkSize(natural, size) {
  * Image field: paste a URL or upload a file (JPG/PNG/WebP/AVIF, max 5 MB) to the API.
  * `size` (from content/imageSizes.js) shows the recommended dimensions and checks the chosen image.
  */
-export default function ImageInput({ value, onChange, size, allowClear = false }) {
+export default function ImageInput({ value, onChange, size, label = 'image', allowClear = false, compact = false }) {
   const fileRef = useRef(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
@@ -50,6 +50,51 @@ export default function ImageInput({ value, onChange, size, allowClear = false }
   };
 
   const status = checkSize(natural, size);
+
+  // Website content editor: picture first, with the address tucked away.
+  if (compact) {
+    return (
+      <div className="flex flex-col gap-4 rounded-md border border-espresso/15 p-3 sm:flex-row">
+        <div className={`grid h-32 w-full shrink-0 place-items-center overflow-hidden rounded sm:w-44 ${size?.transparent && value ? 'bg-espresso p-3' : 'bg-cream-deep'}`}>
+          {value ? (
+            <img
+              key={value}
+              src={resolveMediaUrl(value)}
+              alt=""
+              onLoad={(e) => setNatural({ width: e.currentTarget.naturalWidth, height: e.currentTarget.naturalHeight })}
+              className={`h-full w-full ${size?.transparent ? 'object-contain' : 'object-cover'}`}
+            />
+          ) : (
+            <ImageIcon className="h-7 w-7 text-coffee-brown/50" aria-hidden="true" />
+          )}
+        </div>
+        <div className="min-w-0 flex-1">
+          <div className="flex flex-wrap gap-2">
+            <AButton variant="ghost" className="rounded-md" onClick={() => fileRef.current?.click()} disabled={busy} aria-label={`${value ? 'Replace' : 'Upload'} ${label}`}>
+              <Upload className="h-4 w-4" aria-hidden="true" /> {busy ? 'Uploading…' : value ? 'Replace' : 'Upload'}
+            </AButton>
+            {allowClear && value && (
+              <AButton variant="ghost" className="rounded-md border-transparent" onClick={() => onChange('')} aria-label={`Remove ${label}`}>
+                <X className="h-4 w-4" aria-hidden="true" /> Remove
+              </AButton>
+            )}
+          </div>
+          <input ref={fileRef} type="file" accept="image/jpeg,image/png,image/webp,image/avif" className="hidden" onChange={onFile} />
+          {size && <p className="mt-2 text-[0.8rem] leading-relaxed text-muted-strong">Best size: {describeSize(size)}</p>}
+          {error && <p role="alert" className="mt-1 text-sm text-milano-red-deep">{error}</p>}
+          {status && !status.ok && (
+            <p className="mt-1 flex items-start gap-1.5 text-[0.8rem] text-milano-red-deep">
+              <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" /> {status.text}
+            </p>
+          )}
+          <details className="mt-1.5 text-[0.8rem]">
+            <summary className="cursor-pointer text-muted-strong hover:text-espresso">Use an image address instead</summary>
+            <input className={`${inputClass} mt-2 rounded-md`} placeholder="https://… or /uploads/…" value={value || ''} onChange={(e) => onChange(e.target.value)} aria-label={`${label}: image address`} />
+          </details>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div>

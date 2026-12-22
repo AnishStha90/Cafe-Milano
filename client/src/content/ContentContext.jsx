@@ -2,6 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState } 
 import { getSiteContent } from '../services/contentService.js';
 import { defaultContent } from './defaults.js';
 import { mergeContent } from './utils.js';
+import { PREVIEW_DRAFT, PREVIEW_READY, isPreview } from './preview.js';
 
 const ContentContext = createContext({ content: defaultContent, refresh: () => {} });
 const CACHE_KEY = 'cm_site_content_v1';
@@ -33,6 +34,7 @@ function writeCache(saved) {
 export function ContentProvider({ children }) {
   const [saved, setSaved] = useState(readCache);
   const [ready, setReady] = useState(() => saved !== null);
+  const [draft, setDraft] = useState(null);
 
   const refresh = useCallback(
     () =>
@@ -52,7 +54,22 @@ export function ContentProvider({ children }) {
     return () => window.clearTimeout(timer);
   }, [refresh]);
 
-  const value = useMemo(() => ({ content: mergeContent(defaultContent, saved || {}), saved: saved || {}, refresh }), [saved, refresh]);
+  // Inside the admin's live preview, show the unsaved draft on top of the saved content.
+  useEffect(() => {
+    if (!isPreview) return undefined;
+    const onMessage = (e) => {
+      if (e.origin !== window.location.origin || e.source !== window.parent || e.data?.type !== PREVIEW_DRAFT) return;
+      setDraft({ [e.data.key]: e.data.data });
+    };
+    window.addEventListener('message', onMessage);
+    window.parent.postMessage({ type: PREVIEW_READY }, window.location.origin);
+    return () => window.removeEventListener('message', onMessage);
+  }, []);
+
+  const value = useMemo(
+    () => ({ content: mergeContent(defaultContent, { ...saved, ...draft }), saved: saved || {}, refresh }),
+    [saved, draft, refresh]
+  );
 
   if (!ready) return <div className="min-h-screen bg-espresso" aria-busy="true" />;
   return <ContentContext.Provider value={value}>{children}</ContentContext.Provider>;

@@ -22,7 +22,7 @@ export default function SplitWords({ parts, as: Tag = 'h2', className, accentCla
             <span aria-hidden="true" className={cn(accent && accentClassName)}>
               {text.split(' ').map((word, j, arr) => (
                 <Fragment key={j}>
-                  <span className="inline-block overflow-hidden pb-[0.08em] align-bottom -mb-[0.08em]">
+                  <span className="inline-block overflow-hidden px-[0.12em] pb-[0.08em] align-bottom -mx-[0.12em] -mb-[0.08em]">
                     <span className="word-inner inline-block will-change-transform">{word}</span>
                   </span>
                   {j < arr.length - 1 && ' '}
