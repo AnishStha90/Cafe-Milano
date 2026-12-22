@@ -47,11 +47,11 @@ export default function About() {
               </div>
             </div>
             <div className="grid grid-cols-5 gap-4 lg:col-span-6 lg:col-start-7">
-              <div data-reveal="mask" className="media-frame col-span-3 aspect-[3/4]">
+              <div data-reveal="photo" className="media-frame col-span-3 aspect-[3/4]">
                 <Img {...imageProps(about.story.imageMain)} sizes="(min-width: 1024px) 28vw, 60vw" className="h-full w-full object-cover" />
               </div>
               <div className="col-span-2 flex flex-col justify-end gap-4">
-                <div data-reveal="mask" data-delay="0.2" className="media-frame aspect-square">
+                <div data-reveal="photo" data-delay="0.2" className="media-frame aspect-square">
                   <Img {...imageProps(about.story.imageSmall)} sizes="(min-width: 1024px) 18vw, 40vw" className="h-full w-full object-cover" />
                 </div>
                 {about.story.quote && <p data-reveal="up" className="font-display text-lg italic leading-snug text-coffee-brown">{about.story.quote}</p>}
@@ -77,7 +77,7 @@ export default function About() {
         <section aria-labelledby="commitment-title" className="section-pad bg-cream">
           <div className="container-editorial">
             <div className="grid gap-12 lg:grid-cols-12">
-              <div data-reveal="mask" className="media-frame aspect-[4/3] lg:col-span-7 lg:aspect-auto lg:min-h-[520px]">
+              <div data-reveal="photo" className="media-frame aspect-[4/3] lg:col-span-7 lg:aspect-auto lg:min-h-[520px]">
                 <div data-parallax="0.06" className="absolute inset-x-0 -top-[10%] h-[120%] w-full">
                   <Img {...imageProps(about.commitment.image)} sizes="(min-width: 1024px) 55vw, 100vw" className="h-full w-full object-cover" />
                 </div>
@@ -109,10 +109,10 @@ export default function About() {
         <section aria-labelledby="values-title" className="section-pad bg-cream">
           <div className="container-editorial">
             <SectionHeading id="values-title" eyebrow={about.values.eyebrow} title={about.values.title} align="center" className="max-w-3xl" />
-            <ul data-reveal="stagger" className="mt-16 grid gap-px bg-espresso/10 sm:grid-cols-2 lg:mt-24 lg:grid-cols-4">
+            <ul data-reveal="features" className="mt-16 grid gap-px bg-espresso/10 sm:grid-cols-2 lg:mt-24 lg:grid-cols-4">
               {about.values.items.map((v, i) => (
-                <li key={i} className="group bg-cream p-8 transition-colors duration-500 hover:bg-white lg:p-10">
-                  <span aria-hidden="true" className="mb-10 block h-2 w-2 rounded-full bg-coffee-green transition-transform duration-500 group-hover:scale-150" />
+                <li key={i} className="group bg-cream p-8 hover:bg-white lg:p-10">
+                  <span data-feature-icon aria-hidden="true" className="mb-10 block h-2 w-2 rounded-full bg-coffee-green transition-transform duration-500 group-hover:scale-150" />
                   <h3 className="display-sm text-espresso">{v.title}</h3>
                   <p className="mt-4 text-[0.95rem] leading-relaxed text-muted-strong">{v.text}</p>
                 </li>

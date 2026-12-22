@@ -25,7 +25,7 @@ export default function ExperienceTeaser() {
         defaults: { ease: 'none' },
         scrollTrigger: { trigger: scene, start: 'top top', end: '+=110%', scrub: 0.6, pin: true, anticipatePin: 1, refreshPriority: 2 },
       });
-      tl.fromTo('[data-exp-window]', { clipPath: 'inset(30% 32% 22% 32%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1 }, 0)
+      tl.fromTo('[data-exp-window]', { scale: 0.36, yPercent: 5 }, { scale: 1, yPercent: 0, duration: 1 }, 0)
         .fromTo('[data-exp-img]', { scale: 1.35 }, { scale: 1, duration: 1 }, 0)
         .fromTo('[data-exp-marquee]', { xPercent: 4 }, { xPercent: -30, duration: 1 }, 0)
         .from('[data-exp-shade]', { opacity: 0, duration: 0.35 }, 0.6)
@@ -42,10 +42,10 @@ export default function ExperienceTeaser() {
       const scene = root.querySelector('[data-exp-scene]');
       gsap.fromTo(
         '[data-exp-window]',
-        { clipPath: 'inset(14% 18% 14% 18%)' },
-        { clipPath: 'inset(0% 0% 0% 0%)', ease: 'none', scrollTrigger: { trigger: '[data-exp-window]', start: 'top 90%', end: 'center 50%', scrub: 0.6 } }
+        { scale: 0.72 },
+        { scale: 1, ease: 'none', scrollTrigger: { trigger: '[data-exp-frame]', start: 'top 90%', end: 'center 50%', scrub: 0.6 } }
       );
-      gsap.fromTo('[data-exp-img]', { scale: 1.3 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '[data-exp-window]', start: 'top bottom', end: 'bottom top', scrub: true } });
+      gsap.fromTo('[data-exp-img]', { scale: 1.3 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '[data-exp-frame]', start: 'top bottom', end: 'bottom top', scrub: true } });
       gsap.fromTo('[data-exp-marquee]', { xPercent: 8 }, { xPercent: -28, ease: 'none', scrollTrigger: { trigger: scene, start: 'top bottom', end: 'bottom top', scrub: true } });
     },
     [],
@@ -64,7 +64,7 @@ export default function ExperienceTeaser() {
           {experience.backgroundWord}
         </p>
 
-        <div className="relative -mt-[9vw] px-5 sm:px-8 lg:absolute lg:inset-0 lg:mt-0 lg:px-0">
+        <div data-exp-frame className="relative -mt-[9vw] px-5 sm:px-8 lg:absolute lg:inset-0 lg:mt-0 lg:px-0">
           <div data-exp-window className="media-frame aspect-square sm:aspect-[16/10] lg:aspect-auto lg:h-full">
             <div data-exp-img className="h-full w-full">
               <Img {...imageProps(experience.image)} sizes="100vw" className="h-full w-full object-cover" />

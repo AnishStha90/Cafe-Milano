@@ -22,7 +22,7 @@ export default function GalleryItem({ item, onOpen, className, aspectClassName, 
           />
         </div>
         <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-espresso/80 via-espresso/0 to-transparent opacity-0 transition-opacity duration-700 group-hover:opacity-100 group-focus-visible:opacity-100 [@media(hover:none)]:opacity-70" />
-        <figcaption className="absolute inset-x-0 bottom-0 flex translate-y-2 items-end justify-between gap-4 p-5 text-cream opacity-0 transition-all duration-700 ease-[var(--ease-editorial)] group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100 [@media(hover:none)]:translate-y-0 [@media(hover:none)]:opacity-100">
+        <figcaption className="absolute inset-x-0 bottom-0 flex translate-y-2 items-end justify-between gap-4 p-5 text-cream opacity-0 transition-[opacity,translate,scale] duration-700 ease-[var(--ease-editorial)] group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100 [@media(hover:none)]:translate-y-0 [@media(hover:none)]:opacity-100">
           <span>
             <span className="eyebrow block text-[0.58rem] text-sand">{titleCase(item.category)}{item.isConceptual ? ' · Conceptual' : ''}</span>
             <span className="mt-1 block font-display text-lg leading-tight">{item.title}</span>

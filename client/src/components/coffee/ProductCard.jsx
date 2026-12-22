@@ -31,7 +31,7 @@ export default function ProductCard({ product, index = 0, className, dark = fals
             {String(index + 1).padStart(2, '0')}
           </span>
           <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1 origin-left scale-x-0 bg-milano-red transition-transform duration-700 ease-[var(--ease-editorial)] group-hover:scale-x-100" />
-          <span aria-hidden="true" className="absolute bottom-5 right-5 grid h-12 w-12 translate-y-3 place-items-center rounded-full bg-cream text-espresso opacity-0 transition-all duration-500 ease-[var(--ease-editorial)] group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">
+          <span aria-hidden="true" className="absolute bottom-5 right-5 grid h-12 w-12 translate-y-3 place-items-center rounded-full bg-cream text-espresso opacity-0 transition-[opacity,translate,scale] duration-500 ease-[var(--ease-editorial)] group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">
             <ArrowUpRight className="h-5 w-5" />
           </span>
           {product.isPlaceholder && (
@@ -44,8 +44,9 @@ export default function ProductCard({ product, index = 0, className, dark = fals
 
       <div className="pt-6">
         <h3 className={cn('display-sm', dark ? 'text-cream' : 'text-espresso')}>
-          <Link to={`/our-coffee/${product.slug}`} className="bg-[linear-gradient(currentColor,currentColor)] bg-[length:0%_1px] bg-left-bottom bg-no-repeat pb-1 transition-[background-size] duration-700 group-hover:bg-[length:100%_1px]">
+          <Link to={`/our-coffee/${product.slug}`} className="relative inline-block pb-1">
             {product.name}
+            <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-current transition-transform duration-700 group-hover:scale-x-100" />
           </Link>
         </h3>
         <dl className={cn('mt-5 grid gap-4 border-t pt-4', dark ? 'border-cream/15' : 'border-espresso/12', roastKnown ? 'grid-cols-2' : 'grid-cols-3')}>

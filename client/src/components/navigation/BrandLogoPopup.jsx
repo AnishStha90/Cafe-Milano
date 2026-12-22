@@ -34,7 +34,7 @@ const card = {
   exit: { opacity: 0, y: -6, scale: 0.97, transition: { duration: 0.18, ease } },
 };
 const name = { hidden: { opacity: 0, y: '-14%', scale: 0.9 }, show: { opacity: 1, y: '0%', scale: 1, transition: spring(0.1) } };
-const arc = { hidden: { clipPath: 'inset(0 100% 0 0)' }, show: { clipPath: 'inset(0 0% 0 0)', transition: { duration: 0.6, delay: 0.3, ease } } };
+const arc = { hidden: { opacity: 0, scaleX: 0 }, show: { opacity: 1, scaleX: 1, transition: { duration: 0.6, delay: 0.3, ease } } };
 const banner = { hidden: { opacity: 0, scaleX: 0.5 }, show: { opacity: 1, scaleX: 1, transition: spring(0.36, { damping: 20 }) } };
 const beans = (dir) => ({
   hidden: { opacity: 0, x: `${dir * 12}%`, rotate: dir * 18, scale: 0.6 },
@@ -68,7 +68,7 @@ function AnimatedLogo({ custom }) {
   return (
     <div className="relative" style={{ aspectRatio: `${officialLogo.width} / ${officialLogo.height}` }}>
       <Part clip={PARTS.name} origin="50% 20%" variants={name} />
-      <motion.div variants={arc} className="absolute inset-0">
+      <motion.div variants={arc} className="absolute inset-0 origin-left">
         <img src={officialLogo.src} alt="" style={{ clipPath: PARTS.arc }} className="absolute inset-0 h-full w-full" />
       </motion.div>
       <Part clip={PARTS.banner} origin="50% 70%" variants={banner} />
@@ -82,7 +82,7 @@ function AnimatedLogo({ custom }) {
  * Header logo with a brand card that opens on mouse hover or keyboard focus.
  * Touch taps go straight to the home page. All text comes from the admin-edited content.
  */
-export default function BrandLogoPopup({ className }) {
+export default function BrandLogoPopup({ className, compact = false }) {
   const { general, footer, home } = useContent();
   const reduced = useReducedMotion();
   const [open, setOpen] = useState(false);
@@ -119,7 +119,7 @@ export default function BrandLogoPopup({ className }) {
     >
       <Logo
         priority
-        className={cn('origin-left transition-transform duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)]', open && !reduced && 'scale-[1.06]')}
+        className={cn('origin-left transition-transform duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)]', open && !reduced ? (compact ? 'scale-[0.9]' : 'scale-[1.06]') : compact && 'scale-[0.85]')}
       />
 
       <AnimatePresence>

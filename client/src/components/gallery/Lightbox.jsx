@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import Img from '../ui/Img.jsx';
+import { useScrollLock } from '../../animations/SmoothScroll.jsx';
 import { ease } from '../../animations/variants.js';
 import { titleCase } from '../../utils/format.js';
 
@@ -12,10 +13,10 @@ export default function Lightbox({ items, index, onClose, onIndex }) {
 
   const go = useCallback((dir) => onIndex((index + dir + items.length) % items.length), [index, items.length, onIndex]);
 
+  useScrollLock(index !== null);
+
   useEffect(() => {
     if (index === null) return undefined;
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
     closeRef.current?.focus();
     const onKey = (e) => {
       if (e.key === 'Escape') onClose();
@@ -24,7 +25,6 @@ export default function Lightbox({ items, index, onClose, onIndex }) {
     };
     document.addEventListener('keydown', onKey);
     return () => {
-      document.body.style.overflow = prev;
       document.removeEventListener('keydown', onKey);
     };
   }, [index, go, onClose]);

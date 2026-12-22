@@ -39,12 +39,12 @@ export default function BusinessEnquiry({ id = 'business-enquiry', headingLevel 
                     aria-pressed={active}
                     className="group flex w-full items-start gap-5 py-5 text-left"
                   >
-                    <Icon aria-hidden="true" strokeWidth={1.4} className={cn('mt-1 h-5 w-5 shrink-0 transition-colors', active ? 'text-milano-red' : 'text-coffee-brown')} />
+                    <Icon aria-hidden="true" strokeWidth={1.4} className={cn('mt-1 h-5 w-5 shrink-0 ', active ? 'text-milano-red' : 'text-coffee-brown')} />
                     <span className="flex-1">
                       <span className="block font-display text-lg text-espresso">{c.label}</span>
                       <span className="mt-1 block text-sm text-muted-strong">{c.text}</span>
                     </span>
-                    <span aria-hidden="true" className={cn('mt-2 h-2 w-2 shrink-0 rounded-full transition-colors', active ? 'bg-milano-red' : 'bg-espresso/15 group-hover:bg-espresso/40')} />
+                    <span aria-hidden="true" className={cn('mt-2 h-2 w-2 shrink-0 rounded-full ', active ? 'bg-milano-red' : 'bg-espresso/15 group-hover:bg-espresso/40')} />
                   </button>
                 </li>
               );

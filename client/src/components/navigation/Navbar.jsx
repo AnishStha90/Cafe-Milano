@@ -28,14 +28,13 @@ export default function Navbar() {
   return (
     <>
       <header
-        className={cn(
-          'fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow,color] duration-500 ease-[var(--ease-editorial)]',
-          overHero ? 'bg-transparent text-cream' : 'bg-cream/95 text-espresso shadow-[0_1px_0_rgb(38_24_17/0.08)] backdrop-blur-md'
-        )}
+        className={cn('fixed inset-x-0 top-0 z-50', overHero ? 'text-cream' : 'text-espresso')}
       >
-        {overHero && <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-espresso/70 to-transparent" />}
+        {/* The two backgrounds cross-fade, so only opacity changes as the page scrolls. */}
+        <div aria-hidden="true" className={cn('pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-espresso/70 to-transparent transition-opacity duration-500', !overHero && 'opacity-0')} />
+        <div aria-hidden="true" className={cn('pointer-events-none absolute inset-0 -z-10 bg-cream/95 shadow-[0_1px_0_rgb(38_24_17/0.08)] backdrop-blur-md transition-opacity duration-300', overHero && 'opacity-0')} />
         <nav aria-label="Main" className="container-editorial flex h-20 items-center justify-between gap-6 lg:h-24">
-          <BrandLogoPopup className={cn('shrink-0 transition-[width] duration-500', scrolled ? 'w-[132px] lg:w-[150px]' : 'w-[148px] lg:w-[178px]')} />
+          <BrandLogoPopup compact={scrolled} className="w-[148px] shrink-0 lg:w-[178px]" />
 
           <ul className="hidden items-center gap-1 xl:flex">
             {navigation.map((item, idx) => (
@@ -44,7 +43,7 @@ export default function Navbar() {
                   to={item.to}
                   className={({ isActive }) =>
                     cn(
-                      'group relative inline-flex min-h-11 items-center px-3.5 font-ui text-[0.74rem] font-semibold uppercase tracking-[0.16em] transition-colors duration-300',
+                      'group relative inline-flex min-h-11 items-center px-3.5 font-ui text-[0.74rem] font-semibold uppercase tracking-[0.16em] ',
                       isActive ? (overHero ? 'text-white' : 'text-espresso') : overHero ? 'text-cream/80 hover:text-white' : 'text-espresso/70 hover:text-espresso'
                     )
                   }

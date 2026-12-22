@@ -6,6 +6,7 @@ import Button from '../ui/Button.jsx';
 import BrandIcon from '../ui/BrandIcons.jsx';
 import { useContent } from '../../content/ContentContext.jsx';
 import { socialLinks } from '../../content/utils.js';
+import { useScrollLock } from '../../animations/SmoothScroll.jsx';
 import { ease } from '../../animations/variants.js';
 import cn from '../../utils/cn.js';
 import MenuLink from './MenuLink.jsx';
@@ -15,10 +16,10 @@ export default function MobileMenu({ onClose }) {
   const { general, contact } = useContent();
   const { navigation, businessCta } = general;
 
-  // Lock scroll, close on Escape, keep focus inside the dialog.
+  useScrollLock(true);
+
+  // Close on Escape, keep focus inside the dialog.
   useEffect(() => {
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
     const panel = panelRef.current;
     panel?.querySelector('button')?.focus();
     const onKey = (e) => {
@@ -33,7 +34,6 @@ export default function MobileMenu({ onClose }) {
     };
     document.addEventListener('keydown', onKey);
     return () => {
-      document.body.style.overflow = prev;
       document.removeEventListener('keydown', onKey);
     };
   }, [onClose]);
@@ -42,13 +42,14 @@ export default function MobileMenu({ onClose }) {
     <motion.div
       id="mobile-menu"
       ref={panelRef}
+      data-lenis-prevent
       role="dialog"
       aria-modal="true"
       aria-label="Menu"
       className="grain fixed inset-0 z-[60] flex flex-col overflow-y-auto bg-espresso text-cream"
-      initial={{ clipPath: 'inset(0 0 100% 0)' }}
-      animate={{ clipPath: 'inset(0 0 0% 0)', transition: { duration: 0.7, ease } }}
-      exit={{ clipPath: 'inset(0 0 100% 0)', transition: { duration: 0.5, ease } }}
+      initial={{ y: '-100%', opacity: 0 }}
+      animate={{ y: '0%', opacity: 1, transition: { duration: 0.7, ease } }}
+      exit={{ y: '-100%', transition: { duration: 0.5, ease } }}
     >
       <div className="container-editorial flex h-20 shrink-0 items-center justify-between">
         <Logo className="w-[140px]" />

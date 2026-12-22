@@ -99,7 +99,7 @@ export default function Contact() {
                 className="aspect-[16/7] w-full border-0 grayscale-[30%]"
               />
             ) : (
-              <div data-reveal="mask" className="grain relative grid aspect-[4/3] place-items-center overflow-hidden bg-espresso text-center text-cream sm:aspect-[16/7]">
+              <div data-reveal="photo" className="grain relative grid aspect-[4/3] place-items-center overflow-hidden bg-espresso text-center text-cream sm:aspect-[16/7]">
                 <svg aria-hidden="true" className="absolute inset-0 h-full w-full opacity-[0.12]" preserveAspectRatio="none">
                   <defs>
                     <pattern id="map-grid" width="48" height="48" patternUnits="userSpaceOnUse">

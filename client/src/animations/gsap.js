@@ -6,6 +6,8 @@ gsap.defaults({ ease: 'expo.out', duration: 1.1 });
 ScrollTrigger.config({ ignoreMobileResize: true });
 
 export const MOTION_OK = '(prefers-reduced-motion: no-preference)';
+/** A mouse or trackpad, for effects that follow the pointer. */
+export const POINTER_OK = `${MOTION_OK} and (hover: hover) and (pointer: fine)`;
 /** Screens with room for scenes that hold in place while you scroll. Phones scroll normally. */
 export const PINNED_OK = `${MOTION_OK} and (min-width: 1024px) and (min-height: 600px)`;
 

@@ -49,7 +49,7 @@ export default function Gallery() {
                     aria-selected={active}
                     onClick={() => setCategory(c.value)}
                     className={cn(
-                      'relative inline-flex min-h-11 shrink-0 items-center gap-2 px-4 font-ui text-[0.72rem] font-semibold uppercase tracking-[0.16em] transition-colors duration-300',
+                      'relative inline-flex min-h-11 shrink-0 items-center gap-2 px-4 font-ui text-[0.72rem] font-semibold uppercase tracking-[0.16em] ',
                       active ? 'text-cream' : 'text-espresso/70 hover:text-espresso'
                     )}
                   >

@@ -1,5 +1,5 @@
-import { useEffect, useRef } from 'react';
-import { gsap } from '../../../animations/gsap.js';
+import { useRef } from 'react';
+import { gsap, POINTER_OK } from '../../../animations/gsap.js';
 import useGsap from '../../../animations/useGsap.js';
 import SplitWords from '../../../animations/SplitWords.jsx';
 import { introDelay } from '../../../animations/IntroLoader.jsx';
@@ -16,41 +16,46 @@ export default function Hero() {
   useGsap(ref, (root) => {
     const d = introDelay();
     const tl = gsap.timeline({ delay: d, defaults: { ease: 'expo.out' } });
-    tl.fromTo('[data-hero-window]', { clipPath: 'inset(18% 22% 18% 22%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.8, ease: 'expo.inOut' }, 0)
-      .fromTo('[data-hero-media]', { scale: 1.5 }, { scale: 1.1, duration: 2.6 }, 0)
-      .from('[data-hero-eyebrow]', { y: 20, opacity: 0, duration: 1 }, 0.9)
-      .from(root.querySelectorAll('h1 .word-inner'), { yPercent: 120, rotate: 4, duration: 1.4, stagger: 0.08 }, 1)
-      .from('[data-hero-accent-line]', { scaleX: 0, duration: 1.4, ease: 'expo.inOut' }, 1.5)
-      .from('[data-hero-sub] > *', { y: 30, opacity: 0, duration: 1.1, stagger: 0.12 }, 1.5)
-      .from('[data-hero-cta] > *', { y: 24, opacity: 0, duration: 1, stagger: 0.1 }, 1.7)
-      .from('[data-hero-side]', { opacity: 0, x: -20, duration: 1.2 }, 1.8);
+    tl.fromTo('[data-hero-media]', { scale: 1.45 }, { scale: 1.1, duration: 2.6 }, 0)
+      .from('[data-hero-window]', { opacity: 0, duration: 1.2, ease: 'power2.out' }, 0)
+      .from('[data-hero-eyebrow]', { y: 20, opacity: 0, duration: 0.9 }, 0.3)
+      .from(root.querySelectorAll('h1 .word-inner'), { yPercent: 120, rotate: 4, duration: 1.2, stagger: 0.08 }, 0.4)
+      .from('[data-hero-accent-line]', { scaleX: 0, duration: 1.4, ease: 'expo.inOut' }, 0.8)
+      .from('[data-hero-sub] > *', { y: 30, opacity: 0, duration: 1.1, stagger: 0.12 }, 1)
+      .from('[data-hero-cta] > *', { y: 24, opacity: 0, duration: 1, stagger: 0.12 }, 1.2)
+      .from('[data-hero-side]', { opacity: 0, x: -20, duration: 1.2 }, 1.4);
 
     // Cinematic scroll-out: image keeps zooming, headline lifts and fades.
-    gsap.to('[data-hero-media]', { scale: 1.3, yPercent: 10, ease: 'none', scrollTrigger: { trigger: root, start: 'top top', end: 'bottom top', scrub: true } });
+    gsap.fromTo('[data-hero-zoom]', { scale: 1, yPercent: 0 }, { scale: 1.18, yPercent: 10, ease: 'none', scrollTrigger: { trigger: root, start: 'top top', end: 'bottom top', scrub: true } });
     gsap.to('[data-hero-content]', { yPercent: -18, opacity: 0, ease: 'none', scrollTrigger: { trigger: root, start: '30% top', end: 'bottom top', scrub: true } });
   });
 
-  // Subtle pointer parallax on the photograph (fine pointers only).
-  useEffect(() => {
-    const root = ref.current;
-    if (!root || !window.matchMedia('(pointer: fine) and (prefers-reduced-motion: no-preference)').matches) return undefined;
-    const target = root.querySelector('[data-hero-pointer]');
-    const xTo = gsap.quickTo(target, 'x', { duration: 1.2, ease: 'power3.out' });
-    const yTo = gsap.quickTo(target, 'y', { duration: 1.2, ease: 'power3.out' });
-    const onMove = (e) => {
-      xTo((e.clientX / window.innerWidth - 0.5) * -30);
-      yTo((e.clientY / window.innerHeight - 0.5) * -20);
-    };
-    window.addEventListener('pointermove', onMove);
-    return () => window.removeEventListener('pointermove', onMove);
-  }, []);
+  // Subtle pointer parallax on the photograph (mouse and trackpad only).
+  useGsap(
+    ref,
+    (root) => {
+      const target = root.querySelector('[data-hero-pointer]');
+      const xTo = gsap.quickTo(target, 'x', { duration: 1.2, ease: 'power3.out' });
+      const yTo = gsap.quickTo(target, 'y', { duration: 1.2, ease: 'power3.out' });
+      const onMove = (e) => {
+        xTo((e.clientX / window.innerWidth - 0.5) * -30);
+        yTo((e.clientY / window.innerHeight - 0.5) * -20);
+      };
+      root.addEventListener('pointermove', onMove, { passive: true });
+      return () => root.removeEventListener('pointermove', onMove);
+    },
+    [],
+    POINTER_OK
+  );
 
   return (
     <section ref={ref} aria-labelledby="hero-title" className="relative isolate flex h-[100svh] min-h-[680px] max-h-[1200px] items-end overflow-hidden bg-espresso text-cream">
       <div data-hero-window className="absolute inset-0 -z-20 overflow-hidden">
-        <div data-hero-pointer className="absolute -inset-8">
-          <div data-hero-media className="h-full w-full will-change-transform" style={{ transform: 'scale(1.1)' }}>
-            <Img {...imageProps(hero.image)} sizes="100vw" priority className="h-full w-full object-cover object-[65%_center]" />
+        <div data-hero-zoom className="absolute inset-0">
+          <div data-hero-pointer className="absolute -inset-8">
+            <div data-hero-media className="h-full w-full will-change-transform" style={{ transform: 'scale(1.1)' }}>
+              <Img {...imageProps(hero.image)} sizes="100vw" priority className="h-full w-full object-cover object-[65%_center]" />
+            </div>
           </div>
         </div>
       </div>

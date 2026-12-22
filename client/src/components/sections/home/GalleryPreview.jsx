@@ -46,8 +46,9 @@ export default function GalleryPreview() {
         ease: 'none',
         scrollTrigger: { trigger: scene, start: 'top top', end: () => `+=${distance()}`, scrub: 0.6, pin: true, anticipatePin: 1, invalidateOnRefresh: true, refreshPriority: 1 },
       });
-      track.querySelectorAll('img').forEach((img) => {
-        gsap.fromTo(img, { objectPosition: '20% 50%' }, { objectPosition: '80% 50%', ease: 'none', scrollTrigger: { trigger: img.closest('li'), containerAnimation: travel, start: 'left right', end: 'right left', scrub: true } });
+      track.querySelectorAll('[data-photo]').forEach((photo) => {
+        gsap.set(photo, { scale: 1.18 });
+        gsap.fromTo(photo, { xPercent: -7 }, { xPercent: 7, ease: 'none', scrollTrigger: { trigger: photo.closest('li'), containerAnimation: travel, start: 'left right', end: 'right left', scrub: true } });
       });
     },
     [loading],

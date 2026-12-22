@@ -65,7 +65,7 @@ export default function CoffeeDetail() {
 
         <article className="container-editorial grid gap-12 pb-24 pt-8 lg:grid-cols-12 lg:gap-10 lg:pb-36">
           <div className="lg:col-span-6">
-            <div data-reveal="mask" className="media-frame aspect-[4/5] lg:sticky lg:top-28">
+            <div data-reveal="photo" className="media-frame aspect-[4/5] lg:sticky lg:top-28">
               <Img src={product.image?.url} alt={product.image?.alt || product.name} priority sizes="(min-width: 1024px) 45vw, 100vw" className="h-full w-full object-cover" />
             </div>
           </div>

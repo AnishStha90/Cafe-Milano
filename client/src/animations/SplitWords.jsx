@@ -23,7 +23,7 @@ export default function SplitWords({ parts, as: Tag = 'h2', className, accentCla
               {text.split(' ').map((word, j, arr) => (
                 <Fragment key={j}>
                   <span className="inline-block overflow-hidden px-[0.12em] pb-[0.08em] align-bottom -mx-[0.12em] -mb-[0.08em]">
-                    <span className="word-inner inline-block will-change-transform">{word}</span>
+                    <span className="word-inner inline-block">{word}</span>
                   </span>
                   {j < arr.length - 1 && ' '}
                 </Fragment>

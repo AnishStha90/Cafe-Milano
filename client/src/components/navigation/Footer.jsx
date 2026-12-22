@@ -46,7 +46,7 @@ export default function Footer() {
             <h2 className="eyebrow mb-6 text-sand">{footer.exploreHeading}</h2>
             <ul className="space-y-3 text-[0.95rem]">
               {general.navigation.map((item, i) => (
-                <li key={i}><SmartLink to={item.to} className="text-cream/75 transition-colors hover:text-white">{item.label}</SmartLink></li>
+                <li key={i}><SmartLink to={item.to} className="text-cream/75 hover:text-white">{item.label}</SmartLink></li>
               ))}
             </ul>
           </div>
@@ -76,7 +76,7 @@ export default function Footer() {
             {socialLinks(contact).map((s) => (
               <li key={s.label}>
                 {s.url ? (
-                  <a href={s.url} target="_blank" rel="noopener noreferrer" aria-label={s.label} className="grid h-10 w-10 place-items-center border border-cream/20 transition-colors hover:border-milano-red hover:text-white">
+                  <a href={s.url} target="_blank" rel="noopener noreferrer" aria-label={s.label} className="grid h-10 w-10 place-items-center border border-cream/20 hover:border-milano-red hover:text-white">
                     <BrandIcon name={s.icon} />
                   </a>
                 ) : (

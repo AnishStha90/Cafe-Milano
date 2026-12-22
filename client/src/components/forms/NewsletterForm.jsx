@@ -33,7 +33,7 @@ export default function NewsletterForm({ label = 'Newsletter' }) {
           aria-describedby={errors.email ? 'newsletter-error' : undefined}
           className="min-w-0 flex-1 bg-transparent py-3 text-cream placeholder:text-cream/45 focus:outline-none"
         />
-        <button type="submit" disabled={busy} aria-label="Subscribe to the newsletter" className="grid h-11 w-11 place-items-center text-cream transition-colors hover:text-milano-red">
+        <button type="submit" disabled={busy} aria-label="Subscribe to the newsletter" className="grid h-11 w-11 place-items-center text-cream hover:text-milano-red">
           {busy ? <LoaderCircle className="h-5 w-5 animate-spin" aria-hidden="true" /> : <ArrowRight className="h-5 w-5" aria-hidden="true" />}
         </button>
       </div>

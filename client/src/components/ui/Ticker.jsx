@@ -1,5 +1,6 @@
-import { motion, useAnimationFrame, useMotionValue, useTransform, wrap } from 'motion/react';
-import useReducedMotion from '../../hooks/useReducedMotion.js';
+import { useRef } from 'react';
+import { gsap } from '../../animations/gsap.js';
+import useGsap from '../../animations/useGsap.js';
 import cn from '../../utils/cn.js';
 
 // Enough copies that the band stays full on wide screens even with short keyword lists.
@@ -14,16 +15,26 @@ const SPEED = 0.1;
  * Reduced motion: renders as a static line.
  */
 export default function Ticker({ items, baseVelocity = -2.2, className, tone = 'red' }) {
-  const reduced = useReducedMotion();
-  const baseX = useMotionValue(0);
-  const step = 100 / COPIES;
-  const x = useTransform(baseX, (v) => `${wrap(-step, 0, v)}%`);
+  const ref = useRef(null);
+  const count = items?.length || 0;
 
-  useAnimationFrame((_t, delta) => {
-    if (reduced) return;
-    // Cap delta so a backgrounded tab doesn't make the band leap when it comes back.
-    baseX.set(baseX.get() + baseVelocity * SPEED * (Math.min(delta, 50) / 1000));
-  });
+  useGsap(
+    ref,
+    (root) => {
+      if (!count) return;
+      const step = 100 / COPIES;
+      const [from, to] = baseVelocity < 0 ? [0, -step] : [-step, 0];
+      gsap.fromTo(root.firstChild, { xPercent: from }, {
+        xPercent: to,
+        duration: step / (Math.abs(baseVelocity) * SPEED),
+        ease: 'none',
+        repeat: -1,
+        // Rests while it is off screen, then carries on from the same place.
+        scrollTrigger: { trigger: root, start: 'top bottom', end: 'bottom top', toggleActions: 'play pause resume pause' },
+      });
+    },
+    [count, baseVelocity]
+  );
 
   if (!items?.length) return null;
 
@@ -42,6 +53,7 @@ export default function Ticker({ items, baseVelocity = -2.2, className, tone = '
 
   return (
     <div
+      ref={ref}
       aria-hidden="true"
       className={cn(
         'relative overflow-hidden whitespace-nowrap py-5 md:py-7',
@@ -49,12 +61,11 @@ export default function Ticker({ items, baseVelocity = -2.2, className, tone = '
         className
       )}
     >
-      <motion.div
-        style={{ x: reduced ? 0 : x }}
+      <div
         className="flex w-max font-display text-[2rem] font-medium uppercase leading-none tracking-tight will-change-transform md:text-[3.25rem]"
       >
         {Array.from({ length: COPIES }, (_, i) => row(i))}
-      </motion.div>
+      </div>
     </div>
   );
 }

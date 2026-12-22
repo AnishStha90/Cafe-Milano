@@ -44,7 +44,7 @@ export default function LaunchNotifyForm({ dark = true, showInterests = true }) 
                   aria-pressed={on}
                   onClick={() => toggle(c.value)}
                   className={cn(
-                    'inline-flex min-h-11 items-center gap-2 border px-4 py-2 font-ui text-xs font-medium tracking-wide transition-colors duration-300',
+                    'inline-flex min-h-11 items-center gap-2 border px-4 py-2 font-ui text-xs font-medium tracking-wide ',
                     dark
                       ? on ? 'border-cream bg-cream text-espresso' : 'border-cream/30 text-cream/85 hover:border-cream/70'
                       : on ? 'border-espresso bg-espresso text-cream' : 'border-espresso/25 text-espresso hover:border-espresso'

@@ -46,7 +46,7 @@ export default function SwipeRow({ children, label, className, itemClassName, da
         <div className="mt-4 flex justify-center md:hidden">
           {items.map((child, i) => (
             <button key={child.key} type="button" onClick={() => show(i)} aria-label={`Show item ${i + 1} of ${items.length}`} aria-current={i === active} className="grid h-11 w-8 place-items-center">
-              <span className={cn('h-2 rounded-full transition-all duration-300', i === active ? 'w-6 bg-milano-red' : cn('w-2', dark ? 'bg-cream/30' : 'bg-espresso/25'))} />
+              <span className={cn('h-2 w-2 rounded-full transition-[scale] duration-300', i === active ? 'scale-150 bg-milano-red' : dark ? 'bg-cream/30' : 'bg-espresso/25')} />
             </button>
           ))}
         </div>

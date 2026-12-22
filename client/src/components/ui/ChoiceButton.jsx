@@ -6,8 +6,9 @@ export default function ChoiceButton({ active, children, ...rest }) {
     <button
       type="button"
       aria-pressed={active}
+      data-tactile=""
       className={cn(
-        'min-h-11 shrink-0 whitespace-nowrap border px-4 text-sm transition-colors duration-300',
+        'min-h-11 shrink-0 whitespace-nowrap border px-4 text-sm ',
         active ? 'border-espresso bg-espresso text-cream' : 'border-espresso/20 text-espresso hover:border-espresso'
       )}
       {...rest}

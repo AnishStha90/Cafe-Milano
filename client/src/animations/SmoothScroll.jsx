@@ -1,37 +1,55 @@
-import { createContext, useContext, useEffect, useRef, useState } from 'react';
+import { createContext, useContext, useEffect, useState } from 'react';
 import Lenis from 'lenis';
-import { gsap, ScrollTrigger } from './gsap.js';
-import useReducedMotion from '../hooks/useReducedMotion.js';
+import { gsap, MOTION_OK, ScrollTrigger } from './gsap.js';
+import { isPreview } from '../content/preview.js';
 
 const LenisContext = createContext(null);
 export const useLenis = () => useContext(LenisContext);
 
+/** Holds the page still while a full-screen dialog is open. */
+export function useScrollLock(locked) {
+  const lenis = useLenis();
+  useEffect(() => {
+    if (!locked) return undefined;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    lenis?.stop();
+    return () => {
+      document.body.style.overflow = previous;
+      lenis?.start();
+    };
+  }, [locked, lenis]);
+}
+
 /**
- * Lenis smooth scrolling synced with GSAP ScrollTrigger.
- * Native scrolling is kept for reduced-motion users and touch devices (no scroll hijacking).
+ * Lenis smooth scrolling driven by GSAP's ticker, so Lenis, ScrollTrigger and every tween update in
+ * the same frame. Touch devices and reduced-motion visitors keep native scrolling; matchMedia
+ * switches Lenis on and off if that setting changes while the page is open.
  */
 export default function SmoothScroll({ children }) {
-  const reduced = useReducedMotion();
   const [lenis, setLenis] = useState(null);
-  const rafRef = useRef(null);
 
   useEffect(() => {
-    const coarse = window.matchMedia('(pointer: coarse)').matches;
-    if (reduced || coarse) return undefined;
+    if (isPreview) return undefined;
+    const mm = gsap.matchMedia();
+    mm.add(`${MOTION_OK} and (pointer: fine)`, () => {
+      const instance = new Lenis({ duration: 1.1, smoothWheel: true, autoRaf: false, anchors: { offset: -90 } });
+      const raf = (time) => instance.raf(time * 1000); // GSAP counts in seconds, Lenis in milliseconds
+      const unsubscribe = instance.on('scroll', ScrollTrigger.update);
+      gsap.ticker.add(raf);
+      gsap.ticker.lagSmoothing(0); // otherwise scroll and tweens drift apart after a slow frame
+      setLenis(instance);
 
-    const instance = new Lenis({ duration: 1.1, smoothWheel: true, wheelMultiplier: 1, touchMultiplier: 1 });
-    instance.on('scroll', ScrollTrigger.update);
-    rafRef.current = (time) => instance.raf(time * 1000);
-    gsap.ticker.add(rafRef.current);
-    gsap.ticker.lagSmoothing(0);
-    setLenis(instance);
-
-    return () => {
-      gsap.ticker.remove(rafRef.current);
-      instance.destroy();
-      setLenis(null);
-    };
-  }, [reduced]);
+      return () => {
+        unsubscribe?.();
+        gsap.ticker.remove(raf);
+        gsap.ticker.lagSmoothing(500, 33); // GSAP's default
+        instance.destroy();
+        setLenis(null);
+      };
+    });
+    return () => mm.revert();
+  }, []);
 
   return <LenisContext.Provider value={lenis}>{children}</LenisContext.Provider>;
 }

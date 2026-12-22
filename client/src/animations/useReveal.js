@@ -5,12 +5,14 @@ import useGsap from './useGsap.js';
  * Declarative scroll animations for a section. Mark elements with data attributes:
  *   data-reveal="up"       fade + rise
  *   data-reveal="words"    word-by-word mask reveal (use <SplitWords>)
- *   data-reveal="mask"     image clip-path reveal with gentle scale settle
+ *   data-reveal="photo"    photo rises and fades in while it settles from a slight zoom
  *   data-reveal="stagger"  children fade + rise in sequence
+ *   data-reveal="features" the same for feature cards, with [data-feature-icon] popping in after
  *   data-reveal="line"     horizontal rule draws in
  *   data-reveal="fill"     words light up as you scroll through them (use <FillText>)
  *   data-parallax="0.12"   subtle vertical parallax (fraction of element height)
  *   data-delay="0.2"       optional delay (seconds)
+ * Only transform and opacity are animated.
  * Content stays fully visible when reduced motion is requested or JS animation is unavailable.
  */
 export default function useReveal(scopeRef, deps = []) {
@@ -38,15 +40,22 @@ export default function useReveal(scopeRef, deps = []) {
         });
       });
 
-      q('[data-reveal="mask"]').forEach((el) => {
+      q('[data-reveal="photo"]').forEach((el) => {
         const media = el.querySelector('img');
         const tl = gsap.timeline({ scrollTrigger: trigger(el), delay: delay(el) });
-        tl.fromTo(el, { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.9, ease: 'expo.out' });
-        if (media) tl.from(media, { scale: 1.12, duration: 1.4, ease: 'expo.out' }, '<0.15');
+        tl.from(el, { y: 60, opacity: 0, duration: 0.9 });
+        if (media) tl.from(media, { scale: 1.2, duration: 1.4 }, 0);
       });
 
       q('[data-reveal="stagger"]').forEach((el) => {
-        gsap.from(el.children, { y: 24, opacity: 0, duration: 0.7, stagger: 0.06, delay: delay(el), scrollTrigger: trigger(el) });
+        gsap.from(el.children, { y: 32, opacity: 0, duration: 0.8, stagger: 0.09, delay: delay(el), scrollTrigger: trigger(el, 'top 90%') });
+      });
+
+      q('[data-reveal="features"]').forEach((el) => {
+        const tl = gsap.timeline({ scrollTrigger: trigger(el, 'top 82%') });
+        tl.from(el.children, { y: 60, opacity: 0, duration: 0.9, stagger: 0.14 });
+        const icons = el.querySelectorAll('[data-feature-icon]');
+        if (icons.length) tl.from(icons, { scale: 0, rotate: -45, duration: 0.8, ease: 'back.out(1.8)', stagger: 0.14 }, 0.25);
       });
 
       q('[data-reveal="line"]').forEach((el) => {

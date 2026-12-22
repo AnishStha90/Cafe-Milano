@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { gsap } from './gsap.js';
+import { gsap, MOTION_OK } from './gsap.js';
 import { officialLogo } from '../config/site.js';
 import { useContent } from '../content/ContentContext.jsx';
 import { isPreview } from '../content/preview.js';
@@ -38,17 +38,22 @@ export default function IntroLoader() {
     if (done || !ref.current) return undefined;
     try { sessionStorage.setItem(KEY, '1'); } catch { /* private mode */ }
     const el = ref.current;
-    const tl = gsap.timeline({
-      onComplete: () => {
-        window.__cmIntroDone = true;
-        setDone(true);
-      },
+    const finish = () => {
+      window.__cmIntroDone = true;
+      setDone(true);
+    };
+    const mm = gsap.matchMedia();
+    mm.add(MOTION_OK, () => {
+      gsap
+        .timeline({ onComplete: finish })
+        .from(el.querySelector('[data-logo]'), { y: 30, opacity: 0, scale: 0.92, duration: 0.8, ease: 'expo.out' })
+        .from(el.querySelector('[data-bar]'), { scaleX: 0, duration: DURATION - 0.5, ease: 'power2.inOut' }, 0.1)
+        .to(el.querySelector('[data-inner]'), { y: -40, opacity: 0, duration: 0.5, ease: 'power3.in' }, DURATION - 0.3)
+        .to(el, { yPercent: -100, duration: 0.9, ease: 'expo.inOut' }, DURATION - 0.2);
     });
-    tl.from(el.querySelector('[data-logo]'), { y: 30, opacity: 0, scale: 0.92, duration: 0.8, ease: 'expo.out' })
-      .from(el.querySelector('[data-bar]'), { scaleX: 0, duration: DURATION - 0.5, ease: 'power2.inOut' }, 0.1)
-      .to(el.querySelector('[data-inner]'), { y: -40, opacity: 0, duration: 0.5, ease: 'power3.in' }, DURATION - 0.3)
-      .to(el, { yPercent: -100, duration: 0.9, ease: 'expo.inOut' }, DURATION - 0.2);
-    return () => tl.kill();
+    // Reduced motion switched on part-way through: drop the curtain at once.
+    mm.add('(prefers-reduced-motion: reduce)', finish);
+    return () => mm.revert();
   }, [done]);
 
   if (done) return null;

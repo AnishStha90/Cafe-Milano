@@ -17,12 +17,12 @@ export default function Introduction() {
       <div className="container-editorial grid items-center gap-16 lg:grid-cols-12 lg:gap-8">
         {/* Image composition */}
         <div className="relative lg:col-span-6 lg:pr-6">
-          <div data-reveal="mask" className="media-frame aspect-[4/5] w-[88%] sm:w-[78%] lg:w-[86%]">
+          <div data-reveal="photo" className="media-frame aspect-[4/5] w-[88%] sm:w-[78%] lg:w-[86%]">
             <div data-parallax="0.06" className="absolute inset-x-0 -top-[10%] h-[120%] w-full">
               <Img {...imageProps(intro.imageMain)} sizes="(min-width: 1024px) 40vw, 85vw" className="h-full w-full object-cover" />
             </div>
           </div>
-          <div data-reveal="mask" data-delay="0.25" className="media-frame absolute -bottom-10 right-0 aspect-square w-[44%] border-[10px] border-cream sm:w-[38%] lg:-bottom-14 lg:w-[42%]">
+          <div data-reveal="photo" data-delay="0.25" className="media-frame absolute -bottom-10 right-0 aspect-square w-[44%] border-[10px] border-cream sm:w-[38%] lg:-bottom-14 lg:w-[42%]">
             <Img {...imageProps(intro.imageSmall)} sizes="(min-width: 1024px) 18vw, 40vw" className="h-full w-full object-cover" />
           </div>
           <p data-reveal="up" className="absolute -left-1 top-6 hidden origin-top-left -rotate-90 -translate-x-full font-ui text-[0.65rem] font-semibold uppercase tracking-[0.3em] text-muted-strong lg:block">

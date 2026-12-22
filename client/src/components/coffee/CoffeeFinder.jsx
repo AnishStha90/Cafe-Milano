@@ -76,10 +76,10 @@ export default function CoffeeFinder({ products, content }) {
                       <button
                         type="button"
                         onClick={() => answer(question.key, o.value)}
-                        className="group flex min-h-14 w-full items-center justify-between gap-4 py-3 text-left text-lg transition-[padding,color] duration-300 hover:pl-3 hover:text-sand"
+                        className="group flex min-h-14 w-full items-center justify-between gap-4 py-3 text-left text-lg hover:text-sand"
                       >
-                        {o.label}
-                        <ArrowRight aria-hidden="true" className="h-5 w-5 shrink-0 text-cream/50 transition-colors group-hover:text-sand" />
+                        <span className="transition-transform duration-300 group-hover:translate-x-3">{o.label}</span>
+                        <ArrowRight aria-hidden="true" className="h-5 w-5 shrink-0 text-cream/50 group-hover:text-sand" />
                       </button>
                     </li>
                   ))}

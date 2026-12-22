@@ -89,10 +89,10 @@ export default function ExperienceCenter() {
               </div>
             </div>
             <div className="relative lg:col-span-6 lg:col-start-7">
-              <div data-reveal="mask" className="media-frame aspect-[4/5] w-[85%]">
+              <div data-reveal="photo" className="media-frame aspect-[4/5] w-[85%]">
                 <Img {...imageProps(concept.imageMain)} sizes="(min-width: 1024px) 40vw, 85vw" className="h-full w-full object-cover" />
               </div>
-              <div data-reveal="mask" data-delay="0.2" className="media-frame absolute -bottom-12 right-0 aspect-[3/4] w-[42%] border-[10px] border-cream">
+              <div data-reveal="photo" data-delay="0.2" className="media-frame absolute -bottom-12 right-0 aspect-[3/4] w-[42%] border-[10px] border-cream">
                 <Img {...imageProps(concept.imageSmall)} sizes="(min-width: 1024px) 18vw, 40vw" className="h-full w-full object-cover" />
               </div>
               <p className="mt-6 font-ui text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-muted-strong">
@@ -109,13 +109,13 @@ export default function ExperienceCenter() {
               <SectionHeading id="planned-title" eyebrow={planned.eyebrow} title={planned.title} dark />
               <div data-reveal="up">{planned.badge && <PlaceholderBadge dark>{planned.badge}</PlaceholderBadge>}</div>
             </div>
-            <ul data-reveal="stagger" className="mt-16 grid gap-px bg-cream/10 sm:grid-cols-2 lg:grid-cols-5">
+            <ul data-reveal="features" className="mt-16 grid gap-px bg-cream/10 sm:grid-cols-2 lg:grid-cols-5">
               {planned.items.map((c, i) => {
                 const Icon = ICONS[c.icon] || Coffee;
                 return (
-                  <li key={c.value} className="group bg-espresso p-8 transition-colors duration-500 hover:bg-espresso-soft">
+                  <li key={c.value} className="group bg-espresso p-8 hover:bg-espresso-soft">
                     <div className="flex items-center justify-between">
-                      <Icon aria-hidden="true" strokeWidth={1.3} className="h-8 w-8 text-sand transition-colors group-hover:text-white" />
+                      <Icon data-feature-icon aria-hidden="true" strokeWidth={1.3} className="h-8 w-8 text-sand group-hover:text-white" />
                       <span aria-hidden="true" className="font-display text-sm italic text-sand/60">0{i + 1}</span>
                     </div>
                     <h3 className="mt-12 font-display text-xl text-cream">{c.title}</h3>
@@ -132,7 +132,7 @@ export default function ExperienceCenter() {
         <section id="notify" aria-labelledby="notify-title" className="relative scroll-mt-24 overflow-hidden bg-roast text-cream">
           <div className="grid lg:grid-cols-2">
             <div className="relative min-h-[320px] lg:min-h-full">
-              <div data-reveal="mask" className="media-frame absolute inset-0">
+              <div data-reveal="photo" className="media-frame absolute inset-0">
                 <Img {...imageProps(notify.image)} sizes="(min-width: 1024px) 50vw, 100vw" className="h-full w-full object-cover" />
               </div>
             </div>
