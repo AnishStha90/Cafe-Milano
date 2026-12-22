@@ -33,7 +33,7 @@ export default function ExperienceTeaser() {
   });
 
   return (
-    <section ref={ref} aria-labelledby="experience-title" className="grain relative overflow-hidden bg-espresso py-24 text-cream md:py-32 lg:py-40">
+    <section ref={ref} aria-labelledby="experience-title" className="grain relative overflow-hidden bg-espresso py-16 text-cream md:py-24">
       {/* Oversized label */}
       <div aria-hidden="true" className="pointer-events-none select-none overflow-hidden">
         <p data-exp-marquee className="whitespace-nowrap font-display text-[22vw] font-medium leading-[0.85] tracking-[-0.04em] text-transparent [-webkit-text-stroke:1px_rgb(216_197_169/0.28)] lg:text-[16vw]">
@@ -43,7 +43,7 @@ export default function ExperienceTeaser() {
 
       <div className="container-editorial relative -mt-[9vw] lg:-mt-[7vw]">
         <div data-exp-stage className="relative">
-          <div data-exp-window className="media-frame aspect-[4/5] sm:aspect-[16/10] lg:aspect-[21/9]">
+          <div data-exp-window className="media-frame aspect-square sm:aspect-[16/10] lg:aspect-[21/9]">
             <div data-exp-img className="h-full w-full">
               <Img {...imageProps(experience.image)} sizes="100vw" className="h-full w-full object-cover" />
             </div>
@@ -65,9 +65,9 @@ export default function ExperienceTeaser() {
           </div>
         </div>
 
-        <div className="mt-16 grid gap-10 lg:mt-24 lg:grid-cols-12">
+        <div className="mt-10 grid gap-8 lg:mt-16 lg:grid-cols-12">
           <SectionHeading id="experience-title" eyebrow={experience.eyebrow} title={experience.title} dark className="lg:col-span-7" titleClassName="max-w-[13ch]" />
-          <div className="lg:col-span-4 lg:col-start-9 lg:pt-16">
+          <div className="lg:col-span-4 lg:col-start-9 ">
             <p data-reveal="up" className="lead text-cream/75">{experience.description}</p>
             <div data-reveal="up" className="mt-10 flex flex-wrap gap-3">
               <Button to={experience.cta.to}>{experience.cta.label}</Button>

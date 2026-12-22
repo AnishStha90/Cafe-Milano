@@ -1,28 +1,18 @@
 import { useRef } from 'react';
-import { gsap } from '../../../animations/gsap.js';
-import useGsap from '../../../animations/useGsap.js';
 import useReveal from '../../../animations/useReveal.js';
 import SectionHeading from '../../ui/SectionHeading.jsx';
 import Button from '../../ui/Button.jsx';
 import Img from '../../ui/Img.jsx';
-import FloatingBeans from '../../ui/FloatingBeans.jsx';
 import { useContent } from '../../../content/ContentContext.jsx';
 import { imageProps } from '../../../content/utils.js';
 
 export default function Introduction() {
   const ref = useRef(null);
   useReveal(ref);
-  useGsap(ref, () => {
-    gsap.fromTo('[data-intro-word]', { xPercent: -5 }, { xPercent: -30, ease: 'none', scrollTrigger: { trigger: ref.current, start: 'top bottom', end: 'bottom top', scrub: true } });
-  });
   const { intro } = useContent().home;
 
   return (
-    <section id="introduction" ref={ref} aria-labelledby="intro-title" className="section-pad relative overflow-hidden bg-cream">
-      <FloatingBeans preset="sparse" />
-      <p data-intro-word aria-hidden="true" className="pointer-events-none absolute bottom-6 left-0 select-none whitespace-nowrap font-display text-[22vw] font-medium italic leading-none tracking-[-0.04em] text-espresso/[0.045]">
-        {intro.backgroundWord}
-      </p>
+    <section id="introduction" ref={ref} aria-labelledby="intro-title" className="relative py-16 md:py-28 overflow-hidden bg-cream">
       <div className="container-editorial grid items-center gap-16 lg:grid-cols-12 lg:gap-8">
         {/* Image composition */}
         <div className="relative lg:col-span-6 lg:pr-6">
@@ -41,7 +31,7 @@ export default function Introduction() {
 
         {/* Copy */}
         <div className="lg:col-span-5 lg:col-start-8">
-          <span data-reveal="up" aria-hidden="true" className="mb-6 block font-display text-[5.5rem] italic leading-none text-milano-red lg:text-[7.5rem]">01</span>
+          <span data-reveal="up" aria-hidden="true" className="mb-6 hidden font-display text-[5.5rem] italic leading-none text-milano-red lg:block lg:text-[7.5rem]">01</span>
           <SectionHeading id="intro-title" eyebrow={intro.eyebrow} title={intro.title} size="display-md" titleClassName="max-w-[16ch]" />
           <p data-reveal="up" className="lead mt-8 text-espresso/85">{intro.lead}</p>
           <p data-reveal="up" className="body-copy mt-5 text-muted-strong">{intro.body}</p>

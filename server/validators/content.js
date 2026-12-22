@@ -1,5 +1,5 @@
 import { body } from 'express-validator';
-import { GALLERY_CATEGORIES, ROAST_LEVELS } from '../config/constants.js';
+import { BREW_METHODS, FLAVOUR_KEYS, GALLERY_CATEGORIES, ROAST_LEVELS } from '../config/constants.js';
 
 // Image URLs may be absolute https URLs or site-relative paths (e.g. /uploads/abc.webp).
 const imageUrl = (field) =>
@@ -27,6 +27,11 @@ const productBase = (isUpdate) => {
     body('description').optional().trim().isLength({ max: 4000 }),
     body('tastingNotes').optional().isArray({ max: 8 }),
     body('tastingNotes.*').isString().trim().isLength({ min: 1, max: 40 }),
+    ...FLAVOUR_KEYS.map((key) =>
+      body(`flavour.${key}`).optional({ values: 'null' }).isInt({ min: 1, max: 5 }).withMessage('Choose a value from 1 to 5').toInt()
+    ),
+    body('brewMethods').optional().isArray({ max: BREW_METHODS.length }),
+    body('brewMethods.*').isIn(BREW_METHODS).withMessage('Invalid brew method'),
     body('format').optional().trim().isLength({ max: 120 }),
     imageUrl('image.url'),
     body('image.alt').optional().trim().isLength({ max: 200 }),

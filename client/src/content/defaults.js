@@ -20,7 +20,7 @@ export const defaultContent = {
     siteName: 'Cafe Milano',
     tagline: '100% Nepalese Coffee',
     seoDescription:
-      'Cafe Milano brings carefully selected coffee and exceptional coffee experiences closer to Nepal. Discover our coffee and the upcoming Cafe Milano Coffee Experience Center.',
+      'Cafe Milano offers 100% Nepalese coffee, carefully selected. Discover our coffee and the upcoming Cafe Milano Coffee Experience Center.',
     logo: { src: '', alt: 'Cafe Milano — 100% Nepalese Coffee' },
     shareImage: { src: '/og-image.jpg', alt: 'Cafe Milano' },
     businessCta: { label: 'Business Enquiry', to: '/contact#business-enquiry' },
@@ -49,7 +49,7 @@ export const defaultContent = {
   },
 
   footer: {
-    about: 'Cafe Milano brings carefully selected coffee and exceptional coffee experiences closer to Nepal.',
+    about: '100% Nepalese coffee, carefully selected and shared with care.',
     exploreHeading: 'Explore',
     coffeeHeading: 'Coffee',
     coffeeLinks: [
@@ -70,31 +70,28 @@ export const defaultContent = {
     hero: {
       eyebrow: 'Cafe Milano · 100% Nepalese Coffee',
       headline: 'Discover the World of *Exceptional* Coffee.',
-      subheadline: 'Bringing Exceptional Coffee Experiences Closer to Nepal.',
+      subheadline: '100% Nepalese Coffee, Selected With Care.',
       description:
         'Explore carefully selected coffee and discover a world of exceptional taste, quality and craftsmanship with Cafe Milano.',
       primaryCta: { label: 'Explore Our Coffee', to: '/our-coffee' },
       secondaryCta: { label: 'Discover Our Story', to: '/about' },
       image: pic(images.heroPour),
-      sideText: 'Coffee Importer · Nepal',
+      sideText: '100% Nepalese Coffee',
       badgeText: '100% Nepalese Coffee · Cafe Milano · ',
     },
     tickers: {
       first: ['100% Nepalese Coffee', 'Espresso', 'Carefully Selected', 'Experience Center', 'Wholesale', 'Crafted With Care'],
-      second: ['Coming Soon', 'Experience Center', 'Taste', 'Brew', 'Learn', 'Gather'],
-      third: ['Discover', 'Cafe Milano', 'Espresso', 'Crafted With Care', 'Share a Cup', '100% Nepalese Coffee'],
     },
     intro: {
       eyebrow: 'Our Philosophy',
       title: 'More Than Coffee. *A Passion for Every Cup.*',
       lead: 'Cafe Milano exists for people who believe a cup of coffee can be something more: a moment of care, craft and connection.',
       body:
-        'We select coffee with attention to quality and character, and we bring it to Nepal with the same respect it receives at origin. From the first aroma to the last sip, every step matters.',
+        'Our coffee is 100% Nepalese. We select it with attention to quality and character, and we treat it with respect at every step. From the first aroma to the last sip, every detail matters.',
       cta: { label: 'Discover More', to: '/about' },
       sideText: 'Selected with care',
-      backgroundWord: 'Milano · Milano · Milano',
-      imageMain: pic(images.cupAndBeans),
-      imageSmall: pic(images.latteArt),
+      imageMain: pic(images.beanSack),
+      imageSmall: pic(images.steamingCup),
     },
     coffee: {
       eyebrow: 'The Collection',
@@ -102,7 +99,7 @@ export const defaultContent = {
       description:
         'A considered selection of coffee for home, hospitality and business. Product details shown here are samples awaiting confirmation.',
       cta: { label: 'Explore Our Collection', to: '/our-coffee' },
-      backgroundWord: 'Collection · Collection',
+      finderCta: { label: 'Find Your Coffee', to: '/our-coffee#find-your-coffee' },
     },
     experience: {
       eyebrow: 'Cafe Milano Coffee Experience Center',
@@ -119,12 +116,12 @@ export const defaultContent = {
     why: {
       eyebrow: 'Why Cafe Milano',
       title: 'Why Choose *Cafe Milano?*',
-      image: pic(images.pourOver),
+      image: pic(images.tastingTable),
       items: [
         { icon: 'bean', title: 'Carefully Selected Coffee', text: 'Every coffee we offer is chosen for its character, consistency and the experience it creates in the cup.' },
         { icon: 'leaf', title: 'Quality-Focused Sourcing', text: 'We approach sourcing with care and attention to quality, from selection through to delivery.' },
         { icon: 'flame', title: 'Coffee Expertise', text: 'A genuine passion for coffee guides how we select, present and share it with our customers and partners.' },
-        { icon: 'mountain', title: 'Bringing Better Coffee Experiences to Nepal', text: 'Our goal is simple: to make exceptional coffee experiences more accessible across Nepal.' },
+        { icon: 'mountain', title: '100% Nepalese Coffee', text: 'Our goal is simple: to share exceptional coffee from Nepal with more people.' },
       ],
     },
     gallery: {
@@ -137,7 +134,7 @@ export const defaultContent = {
       description: 'Discover Cafe Milano.',
       primary: { label: 'Explore Our Coffee', to: '/our-coffee' },
       secondary: { label: 'Contact Us', to: '/contact' },
-      image: pic(images.heroBeans),
+      image: pic(images.gardenLattes),
     },
   },
 
@@ -145,6 +142,7 @@ export const defaultContent = {
     eyebrow: 'Business & Wholesale',
     title: 'Let’s Build Something *Exceptional Together.*',
     description: 'Interested in our coffee products or business opportunities? Connect with Cafe Milano.',
+    homeCta: { label: 'Send a Business Enquiry', to: '/contact#business-enquiry' },
     categories: {
       wholesale: { label: 'Wholesale Enquiries', text: 'Coffee supply for cafés, hotels, restaurants and offices.' },
       distribution: { label: 'Distribution Enquiries', text: 'Opportunities to distribute Cafe Milano products.' },
@@ -158,11 +156,11 @@ export const defaultContent = {
 
   about: {
     seoTitle: 'About Us',
-    seoDescription: 'Cafe Milano is a coffee importer bringing carefully selected coffee and exceptional coffee experiences closer to Nepal.',
+    seoDescription: 'Cafe Milano offers 100% Nepalese coffee, carefully selected, and is preparing the Cafe Milano Coffee Experience Center.',
     hero: {
       eyebrow: 'About Cafe Milano',
       title: 'Coffee, Considered *With Care.*',
-      description: 'An importer of coffee and a curator of coffee experiences, bringing exceptional coffee closer to Nepal.',
+      description: '100% Nepalese coffee, chosen for quality and character and shared with care.',
       image: pic(images.latteArt),
     },
     story: {
@@ -227,7 +225,17 @@ export const defaultContent = {
         { title: 'Brewing', text: 'Guidance on brewing each coffee at home or in a café.' },
       ],
     },
+    finder: {
+      eyebrow: 'Coffee Finder',
+      title: 'Find *Your Coffee.*',
+      description: 'Answer three quick questions and we will suggest a coffee from the collection.',
+      brewQuestion: 'How do you make your coffee?',
+      strengthQuestion: 'How strong do you like it?',
+      tasteQuestion: 'Which taste sounds best?',
+      resultHeading: 'We suggest',
+    },
     collectionHeading: 'The collection',
+    noMatches: 'No coffees match these filters.',
     sampleNote: 'Products marked as samples are placeholders until verified Cafe Milano product details are added.',
     detail: {
       eyebrow: 'Cafe Milano Coffee',
@@ -235,6 +243,7 @@ export const defaultContent = {
       enquireCta: { label: 'Enquire About This Coffee', to: '/contact#business-enquiry' },
       backCta: 'Back to Collection',
       tastingNotesHeading: 'Tasting notes',
+      flavourHeading: 'Flavour profile',
       relatedHeading: 'More from the *collection*',
     },
     finalCta: {

@@ -1,7 +1,9 @@
 import mongoose from 'mongoose';
 import { baseOptions } from './plugins.js';
-import { ROAST_LEVELS } from '../config/constants.js';
+import { BREW_METHODS, FLAVOUR_KEYS, ROAST_LEVELS } from '../config/constants.js';
 import slugify from '../utils/slugify.js';
+
+const score = { type: Number, min: 1, max: 5, default: null };
 
 const productSchema = new mongoose.Schema(
   {
@@ -13,6 +15,9 @@ const productSchema = new mongoose.Schema(
     shortDescription: { type: String, trim: true, maxlength: 300 },
     description: { type: String, trim: true, maxlength: 4000 },
     tastingNotes: { type: [{ type: String, trim: true, maxlength: 40 }], default: [] },
+    // Drives the flavour scales, the filters and the coffee finder on the Our Coffee page.
+    flavour: Object.fromEntries(FLAVOUR_KEYS.map((key) => [key, score])),
+    brewMethods: { type: [{ type: String, enum: BREW_METHODS }], default: [] },
     format: { type: String, trim: true, maxlength: 120 },
     image: {
       url: { type: String, trim: true, maxlength: 600 },

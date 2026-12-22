@@ -2,16 +2,19 @@ import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 import Img from '../ui/Img.jsx';
 import PlaceholderBadge from '../ui/PlaceholderBadge.jsx';
-import { roastLabels } from '../../data/fallbackContent.js';
+import { roastLabels, roastScore } from '../../utils/coffee.js';
+import FlavourScales from './FlavourScales.jsx';
 import cn from '../../utils/cn.js';
 
-/** Editorial product presentation — image-led, with a quiet specification list. */
-export default function ProductCard({ product, index = 0, className, dark = false, sizes = '(min-width: 1024px) 30vw, 90vw' }) {
+/** Editorial product presentation — image-led, with a quiet specification list. `detailed` adds the flavour scales. */
+export default function ProductCard({ product, index = 0, className, dark = false, detailed = false, sizes = '(min-width: 1024px) 30vw, 90vw' }) {
+  const roastKnown = roastScore(product.roastLevel) > 0;
   const spec = [
     { label: 'Origin', value: product.origin },
     { label: 'Type', value: product.coffeeType },
-    { label: 'Roast', value: roastLabels[product.roastLevel] || product.roastLevel },
-  ];
+    // A known roast is drawn as a scale below instead.
+    !roastKnown && { label: 'Roast', value: roastLabels[product.roastLevel] || product.roastLevel },
+  ].filter(Boolean);
 
   return (
     <article className={cn('group relative', className)}>
@@ -45,7 +48,7 @@ export default function ProductCard({ product, index = 0, className, dark = fals
             {product.name}
           </Link>
         </h3>
-        <dl className={cn('mt-5 grid grid-cols-3 gap-4 border-t pt-4', dark ? 'border-cream/15' : 'border-espresso/12')}>
+        <dl className={cn('mt-5 grid gap-4 border-t pt-4', dark ? 'border-cream/15' : 'border-espresso/12', roastKnown ? 'grid-cols-2' : 'grid-cols-3')}>
           {spec.map((s) => (
             <div key={s.label}>
               <dt className={cn('eyebrow text-[0.6rem]', dark ? 'text-sand/80' : 'text-coffee-brown')}>{s.label}</dt>
@@ -53,6 +56,7 @@ export default function ProductCard({ product, index = 0, className, dark = fals
             </div>
           ))}
         </dl>
+        <FlavourScales product={product} roastOnly={!detailed} dark={dark} className="mt-5" />
         {product.shortDescription && (
           <p className={cn('mt-4 text-[0.92rem] leading-relaxed', dark ? 'text-cream/65' : 'text-muted-strong')}>{product.shortDescription}</p>
         )}

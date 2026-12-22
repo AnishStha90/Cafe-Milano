@@ -6,7 +6,6 @@ import SectionHeading, { Eyebrow } from '../components/ui/SectionHeading.jsx';
 import Img from '../components/ui/Img.jsx';
 import PlaceholderBadge from '../components/ui/PlaceholderBadge.jsx';
 import Divider from '../components/ui/Divider.jsx';
-import FloatingBeans from '../components/ui/FloatingBeans.jsx';
 import useReveal from '../animations/useReveal.js';
 import { useContent } from '../content/ContentContext.jsx';
 import { imageProps } from '../content/utils.js';
@@ -37,7 +36,6 @@ export default function About() {
       <div ref={ref}>
         {/* Our Story */}
         <section aria-labelledby="story-title" className="section-pad relative overflow-hidden bg-cream">
-          <FloatingBeans preset="sparse" />
           <div className="container-editorial grid gap-16 lg:grid-cols-12 lg:gap-10">
             <div className="lg:col-span-5">
               <SectionHeading id="story-title" eyebrow={about.story.eyebrow} title={about.story.title} size="display-md" />

@@ -6,7 +6,7 @@ import { findOrThrow, pick } from '../services/crudService.js';
 
 const FIELDS = [
   'name', 'slug', 'origin', 'coffeeType', 'roastLevel', 'shortDescription', 'description',
-  'tastingNotes', 'format', 'image', 'isPlaceholder', 'featured', 'published', 'order',
+  'tastingNotes', 'flavour', 'brewMethods', 'format', 'image', 'isPlaceholder', 'featured', 'published', 'order',
 ];
 
 // ---- Public ----

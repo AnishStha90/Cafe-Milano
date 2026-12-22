@@ -4,6 +4,8 @@
  * IMPORTANT: every product below is a clearly-marked PLACEHOLDER (isPlaceholder: true).
  * Replace names, origins, roast levels and descriptions with verified Cafe Milano product
  * information via the admin dashboard (/admin/products) before launch.
+ * Roast levels, flavour scores and brew methods are illustrative, so the filters and coffee finder
+ * can be tried; they do not describe real coffees.
  * Photography is licensed stock (Unsplash) used for layout until brand photography is available.
  */
 const u = (id, w = 1600) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=80`;
@@ -14,11 +16,13 @@ export const products = [
     slug: 'sample-espresso-blend',
     origin: 'Origin to be confirmed',
     coffeeType: 'Whole bean · Espresso',
-    roastLevel: 'to-be-confirmed',
+    roastLevel: 'medium-dark',
     shortDescription: 'Sample product. A placeholder for a house espresso blend, to be replaced with verified details.',
     description:
       'This is placeholder content for layout purposes. Replace with the verified product name, origin, processing method, roast profile and tasting notes supplied by Cafe Milano.',
     tastingNotes: ['Tasting note', 'Tasting note', 'Tasting note'],
+    flavour: { body: 5, sweetness: 3, acidity: 2, bitterness: 4 },
+    brewMethods: ['espresso', 'milk'],
     format: 'Pack size to be confirmed',
     image: { url: u('photo-1447933601403-0c6688de566e'), alt: 'Freshly roasted coffee beans (sample product image)' },
     isPlaceholder: true,
@@ -30,11 +34,13 @@ export const products = [
     slug: 'sample-single-origin',
     origin: 'Origin to be confirmed',
     coffeeType: 'Whole bean · Filter & espresso',
-    roastLevel: 'to-be-confirmed',
+    roastLevel: 'light',
     shortDescription: 'Sample product. A placeholder for a single-origin coffee, to be replaced with verified details.',
     description:
       'This is placeholder content for layout purposes. Replace with the verified product name, origin, processing method, roast profile and tasting notes supplied by Cafe Milano.',
     tastingNotes: ['Tasting note', 'Tasting note'],
+    flavour: { body: 2, sweetness: 4, acidity: 5, bitterness: 1 },
+    brewMethods: ['filter', 'french-press'],
     format: 'Pack size to be confirmed',
     image: { url: u('photo-1497935586351-b67a49e012bf'), alt: 'Espresso preparation with coffee beans (sample product image)' },
     isPlaceholder: true,
@@ -46,11 +52,13 @@ export const products = [
     slug: 'sample-ground-coffee',
     origin: 'Origin to be confirmed',
     coffeeType: 'Ground · Filter',
-    roastLevel: 'to-be-confirmed',
+    roastLevel: 'medium',
     shortDescription: 'Sample product. A placeholder for a ground coffee, to be replaced with verified details.',
     description:
       'This is placeholder content for layout purposes. Replace with the verified product name, origin, grind size, roast profile and tasting notes supplied by Cafe Milano.',
     tastingNotes: ['Tasting note', 'Tasting note'],
+    flavour: { body: 3, sweetness: 4, acidity: 3, bitterness: 2 },
+    brewMethods: ['filter', 'french-press'],
     format: 'Pack size to be confirmed',
     image: { url: u('photo-1514432324607-a09d9b4aefdd'), alt: 'Brewed coffee with crema (sample product image)' },
     isPlaceholder: true,
@@ -62,11 +70,13 @@ export const products = [
     slug: 'sample-professional-range',
     origin: 'Origin to be confirmed',
     coffeeType: 'Whole bean · Wholesale',
-    roastLevel: 'to-be-confirmed',
+    roastLevel: 'dark',
     shortDescription: 'Sample product. A placeholder for a wholesale and hospitality coffee range.',
     description:
       'This is placeholder content for layout purposes. Replace with verified details of Cafe Milano wholesale and hospitality products.',
     tastingNotes: ['Tasting note', 'Tasting note'],
+    flavour: { body: 5, sweetness: 2, acidity: 1, bitterness: 5 },
+    brewMethods: ['espresso', 'milk'],
     format: 'Wholesale pack size to be confirmed',
     image: { url: u('photo-1511920170033-f8396924c348'), alt: 'Portafilters with ground coffee and beans (sample product image)' },
     isPlaceholder: true,
